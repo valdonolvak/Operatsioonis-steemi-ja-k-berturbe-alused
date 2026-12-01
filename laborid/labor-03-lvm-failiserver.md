@@ -11,6 +11,27 @@
 
 Kooli failiserveris hoitakse dokumente, koolitöid ja muusikat. Igal andmeliigil on oma köide, et üks neist ei saaks teisi täis kirjutada. Algul piisab kahest kettast. Kui ruumi on vaja juurde, lisatakse kolmas ketas ja olemasolevaid köiteid suurendatakse **ilma andmeid tõstmata ja serverit peatamata**. Just seda võimaldab **LVM**.
 
+### Mida selles laboris ehitad?
+
+Ehitad failiserveri, mille kettaruum on kihiti üles ehitatud. Joonist loe **alt üles**:
+
+![LVM-i seis pärast osa G: kaks ketast, köitegrupp FAILISERVER ja kolm loogilist köidet](../pildid/labor03-i-lvm-enne.svg)
+
+*Joonis: labori esimese poole tulemus (pärast osa G).*
+
+1. **Füüsilised köited (PV).** Serveril on kolm tühja 10 GB ketast. Algul võetakse kasutusele kaks: `/dev/sdb` ja `/dev/sdc`. Kolmas, `/dev/sdd`, on serveris olemas, kuid jääb esialgu reservi.
+2. **Köitegrupp (VG).** Kaks ketast liidetakse üheks ~20 GB suuruseks mahutiks `FAILISERVER`. Edaspidi ei pea mõtlema, millisel kettal andmed füüsiliselt asuvad.
+3. **Loogilised köited (LV).** Mahutist eraldatakse kolm köidet: `DOKUMENDID` (2 GB), `KOOLITOOD` (3 GB) ja `MUUSIKA` (4 GB). ~11 GB jääb teadlikult vabaks, et köiteid saaks hiljem suurendada.
+4. **Ühenduspunktid.** Iga köide saab failisüsteemi ja ühendatakse samanimelisse kausta: `/mnt/DOKUMENDID`, `/mnt/KOOLITOOD` ja `/mnt/MUUSIKA`. Kasutaja jaoks on need tavalised kaustad. Ühendamine on püsiv ja toimib ka pärast taaskäivitust.
+
+Labori teises pooles saab failiserveri ruum otsa. Lisad iseseisvalt köitegruppi kolmanda ketta ja suurendad kahte köidet nii, et server töötab edasi ja andmed jäävad alles. **Lõpptulemus** näeb välja selline:
+
+![LVM-i seis pärast osa I: kolm ketast ja suurendatud köited](../pildid/labor03-j-lvm-parast.svg)
+
+*Joonis: labori lõpptulemus (pärast osa I). Köitegrupp FAILISERVER on ~30 GB, DOKUMENDID ja KOOLITOOD on 5 GB, MUUSIKA on 4 GB ja ~16 GB on veel vaba.*
+
+Serveriga suhtled oma Windowsi arvutist Windows Terminali kaudu. Server asub VirtualBoxi NAT-võrgus `IT-LABOR` ja SSH-ühendus jõuab temani pordisuunamise abil (vt [Laborikeskkond](#laborikeskkond)).
+
 **Pärast laborit õppija:**
 
 - loob VirtualBoxis NAT-võrgu ja pordisuunamise ning ühendub serverisse Windows Terminalist SSH-ga;
@@ -55,18 +76,6 @@ Kooli failiserveris hoitakse dokumente, koolitöid ja muusikat. Igal andmeliigil
 | Kettad | `sda` 20 GB (OS), `sdb`, `sdc`, `sdd` à 10 GB (andmed) |
 | Köitegrupp | `FAILISERVER` (algul `sdb` + `sdc`, hiljem lisandub `sdd`) |
 | Loogilised köited | `DOKUMENDID` 2 GB → 5 GB, `KOOLITOOD` 3 GB → 5 GB, `MUUSIKA` 4 GB |
-
-**LVM-i ülesehitus pärast osa G:**
-
-```
-  Ühenduspunktid:    /mnt/DOKUMENDID   /mnt/KOOLITOOD   /mnt/MUUSIKA
-                            │                 │                │
-  Loogilised köited:  DOKUMENDID 2 GB    KOOLITOOD 3 GB   MUUSIKA 4 GB   [~11 GB vaba]
-                            └─────────────────┼────────────────┘
-  Köitegrupp:                        FAILISERVER (~20 GB)
-                            ┌─────────────────┴────────────────┐
-  Füüsilised köited:   /dev/sdb (10 GB)                 /dev/sdc (10 GB)
-```
 
 > ⚠️ **Kui oled teinud labori 1:** seal loodud NAT-võrk `LABOR` kasutab samuti hosti porti 2022. Kaks reeglit ei saa sama porti korraga kasutada. Lülita enne selle labori algust välja labori 1 virtuaalmasinad ja kustuta võrgust `LABOR` reegel `ssh-srv` (**Network Manager → NAT Networks → LABOR → Port Forwarding**) või vali selles laboris hosti pordiks 2023.
 
