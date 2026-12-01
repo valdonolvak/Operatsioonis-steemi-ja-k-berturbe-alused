@@ -51,6 +51,14 @@ See õppematerjal annab operatsioonisüsteemide (OS) teooria alused Windowsi nä
 30. [UUS: Postkvantkrüptograafia ja krüptograafia tulevik](peatykid/30-postkvantkruptograafia.md)
 31. [UUS: Küberturbe õigus- ja juhtimisraamistik](peatykid/31-oigus-ja-juhtimisraamistik.md)
 
+### Laborid
+
+Praktilised tööd VirtualBoxis. Iga labor sisaldab samm-sammulist juhendit, käskude selgitusi, kontrollküsimusi ja hindamiskriteeriume.
+
+1. [Debiani paigaldus üle võrgu (PXE) VirtualBoxis](laborid/labor-01-pxe-paigaldus.md) · peatükk 4.12
+2. [Kettahaldus Linuxis: LVM kahe lisakettaga](laborid/labor-02-lvm.md) · peatükid 15 ja 16
+3. [Failiserveri kettad LVM-iga: köitegrupp FAILISERVER](laborid/labor-03-lvm-failiserver.md) · peatükid 15–17
+
 ### Lisad
 
 - [Valikküsimuste vastused](peatykid/vastused.md)
