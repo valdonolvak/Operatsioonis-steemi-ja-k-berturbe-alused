@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7280"/></marker></defs>
+<rect width="900" height="430" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+<text x="24" y="34" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="700" fill="#111827" text-anchor="start">Pärast osa G: kaks ketast, kolm loogilist köidet</text>
+<text x="24" y="78" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Ühenduspunktid</text>
+<text x="24" y="168" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Loogilised köited (LV)</text>
+<text x="24" y="262" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Köitegrupp (VG)</text>
+<text x="24" y="352" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="start">Füüsilised köited (PV)</text>
+<rect x="190" y="140" width="144" height="50" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="262.0" y="161.2" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">DOKUMENDID</text>
+<text x="262.0" y="177.2" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#111827" text-anchor="middle">2 GB</text>
+<rect x="190" y="56" width="144" height="40" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="262.0" y="80.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">/mnt/DOKUMENDID</text>
+<line x1="262.0" y1="138" x2="262.0" y2="98" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="340" y="140" width="159" height="50" rx="8" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+<text x="419.5" y="161.2" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">KOOLITOOD</text>
+<text x="419.5" y="177.2" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#111827" text-anchor="middle">3 GB</text>
+<rect x="340" y="56" width="159" height="40" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="419.5" y="80.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">/mnt/KOOLITOOD</text>
+<line x1="419.5" y1="138" x2="419.5" y2="98" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="505" y="140" width="174" height="50" rx="8" fill="#e9d5ff" stroke="#9333ea" stroke-width="1.5"/>
+<text x="592.0" y="161.2" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">MUUSIKA</text>
+<text x="592.0" y="177.2" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#111827" text-anchor="middle">4 GB</text>
+<rect x="505" y="56" width="174" height="40" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="592.0" y="80.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">/mnt/MUUSIKA</text>
+<line x1="592.0" y1="138" x2="592.0" y2="98" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="685" y="140" width="179" height="50" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-dasharray="5 4"/>
+<text x="774.5" y="170" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#374151" text-anchor="middle">~11 GB vaba</text>
+<rect x="190" y="236" width="674" height="46" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="527.0" y="263.6" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">FAILISERVER  ·  ~20 GB</text>
+<line x1="530" y1="234" x2="530" y2="194" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="190.0" y="326" width="214.66666666666666" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="297.3333333333333" y="345.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">/dev/sdb</text>
+<text x="297.3333333333333" y="361.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" font-weight="400" fill="#111827" text-anchor="middle">10 GB</text>
+<line x1="297.3333333333333" y1="324" x2="297.3333333333333" y2="286" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="416.66666666666663" y="326" width="214.66666666666666" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="524.0" y="345.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">/dev/sdc</text>
+<text x="524.0" y="361.2" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11" font-weight="400" fill="#111827" text-anchor="middle">10 GB</text>
+<line x1="524.0" y1="324" x2="524.0" y2="286" stroke="#6b7280" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="643.3333333333333" y="326" width="214.66666666666666" height="46" rx="8" fill="#fff" stroke="#d1d5db" stroke-dasharray="5 4"/>
+<text x="750.6666666666666" y="345" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" font-weight="400" fill="#9ca3af" text-anchor="middle">/dev/sdd</text>
+<text x="750.6666666666666" y="362" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="400" fill="#9ca3af" text-anchor="middle">ühendatud, kuid VG-s veel pole</text>
+<text x="24" y="404" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start" font-style="italic">OS-ketas /dev/sda (20 GB) jääb LVM-i köitegrupist FAILISERVER välja.</text>
+</svg>

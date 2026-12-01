@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="423" viewBox="0 0 860 423">
+<rect width="860" height="423" rx="8" fill="#1e1e1e"/>
+<rect width="860" height="34" rx="8" fill="#3c3c3c"/><rect y="26" width="860" height="8" fill="#3c3c3c"/>
+<circle cx="18" cy="17" r="6" fill="#ff5f56"/><circle cx="38" cy="17" r="6" fill="#ffbd2e"/><circle cx="58" cy="17" r="6" fill="#27c93f"/>
+<text x="80" y="22" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="13" fill="#e6e6e6">kasutaja@deb-failiserver (SSH)</text>
+<g transform="translate(768,8)"><rect width="80" height="20" rx="4" fill="#d9480f"/><text x="40" y="14.5" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">NÄIDIS</text></g>
+<text x="16" y="56" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#4ec94e" xml:space="preserve">kasutaja@deb-failiserver:~$</text>
+<text x="234.4" y="56" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff" xml:space="preserve">sudo lvextend -r -L +3G /dev/FAILISERVER/DOKUMENDID</text>
+<text x="16" y="75" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  Size of logical volume FAILISERVER/DOKUMENDID changed from 2.00 GiB (512 extents)</text>
+<text x="16" y="94" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  to 5.00 GiB (1280 extents).</text>
+<text x="16" y="113" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  Extending file system ext4 to 5.00 GiB on FAILISERVER/DOKUMENDID...</text>
+<text x="16" y="132" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  Logical volume FAILISERVER/DOKUMENDID successfully resized.</text>
+<text x="16" y="151" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#4ec94e" xml:space="preserve">kasutaja@deb-failiserver:~$</text>
+<text x="234.4" y="151" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff" xml:space="preserve">sudo lvextend -r -L +2G /dev/FAILISERVER/KOOLITOOD</text>
+<text x="16" y="170" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  Size of logical volume FAILISERVER/KOOLITOOD changed from 3.00 GiB (768 extents)</text>
+<text x="16" y="189" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  to 5.00 GiB (1280 extents).</text>
+<text x="16" y="208" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  Logical volume FAILISERVER/KOOLITOOD successfully resized.</text>
+<text x="16" y="227" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#4ec94e" xml:space="preserve">kasutaja@deb-failiserver:~$</text>
+<text x="234.4" y="227" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff" xml:space="preserve">df -h /mnt/DOKUMENDID /mnt/KOOLITOOD /mnt/MUUSIKA</text>
+<text x="16" y="246" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">Filesystem                          Size  Used Avail Use% Mounted on</text>
+<text x="16" y="265" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#7ee787" font-weight="700" xml:space="preserve">/dev/mapper/FAILISERVER-DOKUMENDID  4.9G   32K  4.7G   1% /mnt/DOKUMENDID</text>
+<text x="16" y="284" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#7ee787" font-weight="700" xml:space="preserve">/dev/mapper/FAILISERVER-KOOLITOOD   4.9G   32K  4.7G   1% /mnt/KOOLITOOD</text>
+<text x="16" y="303" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">/dev/mapper/FAILISERVER-MUUSIKA     3.9G   28K  3.7G   1% /mnt/MUUSIKA</text>
+<text x="16" y="322" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#4ec94e" xml:space="preserve">kasutaja@deb-failiserver:~$</text>
+<text x="234.4" y="322" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff" xml:space="preserve">cat /mnt/DOKUMENDID/proov.txt</text>
+<text x="16" y="341" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">Labor 3 – fail loodi enne suurendamist</text>
+<text x="16" y="360" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#4ec94e" xml:space="preserve">kasutaja@deb-failiserver:~$</text>
+<text x="234.4" y="360" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#ffffff" xml:space="preserve">sudo vgs</text>
+<text x="16" y="379" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#d4d4d4" xml:space="preserve">  VG          #PV #LV #SN Attr   VSize   VFree</text>
+<text x="16" y="398" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#7ee787" font-weight="700" xml:space="preserve">  FAILISERVER   3   3   0 wz--n- &lt;29.99g &lt;15.99g</text>
+</svg>
