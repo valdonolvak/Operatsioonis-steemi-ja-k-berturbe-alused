@@ -1,4 +1,4 @@
-[← Labor 1: PXE](labor-01-pxe-paigaldus.md) · [Sisukord](../README.md) · [Tunnijaotus](tunnijaotus-40h.md)
+[← Labor 1: PXE](labor-01-pxe-paigaldus.md) · [Sisukord](../README.md) · [Tunnijaotus](tunnijaotus-40h.md) · [Labor 3: failiserver →](labor-03-lvm-failiserver.md)
 
 ## Labor 2. Kettahaldus Linuxis: LVM kahe lisakettaga
 
@@ -433,4 +433,4 @@ Aruanne kuvatõmmistega:
 - Red Hat. Configuring and managing logical volumes (RHEL 9 documentation)
 - `man lvm`, `man lvcreate`, `man lvextend`, `man pvmove`, `man fstab`
 
-[← Labor 1: PXE](labor-01-pxe-paigaldus.md) · [Sisukord](../README.md) · [Tunnijaotus](tunnijaotus-40h.md)
+[← Labor 1: PXE](labor-01-pxe-paigaldus.md) · [Sisukord](../README.md) · [Tunnijaotus](tunnijaotus-40h.md) · [Labor 3: failiserver →](labor-03-lvm-failiserver.md)
