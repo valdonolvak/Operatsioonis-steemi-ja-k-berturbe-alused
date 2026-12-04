@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peatükk 32 – postkvantalgoritmid seestpoolt: LWE, võred, Lamport ja suurused</title>
+<style>
+:root{--bg:#fff;--card:#f6f5f1;--text:#1f1f1d;--muted:#6b6a65;--border:#d6d4cc;--accent:#185fa5;--accent-bg:#e6f1fb;
+--ok:#3b6d11;--ok-bg:#eaf3de;--bad:#a32d2d;--bad-bg:#fcebeb;--warn:#854f0b;--warn-bg:#faeeda;
+--pq:#2f8a3e;--cl:#c77c0e;--grid:#bdbab0;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--card:#262624;--text:#ecebe6;--muted:#a3a29c;--border:#44443f;--accent:#85b7eb;--accent-bg:#0c447c;
+--ok:#c0dd97;--ok-bg:#27500a;--bad:#f7c1c1;--bad-bg:#791f1f;--warn:#fac775;--warn-bg:#633806;--pq:#7fcf8b;--cl:#f0b45a;--grid:#5a5953}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6}
+h1{font-size:24px;font-weight:500;margin:0 0 .5rem}
+h2{font-size:20px;font-weight:500;margin:2.5rem 0 .5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+h3{font-size:16px;font-weight:500;margin:1rem 0 .4rem}
+nav a{color:var(--accent);font-size:14px;margin-right:14px}
+p{margin:.5rem 0}
+label{font-size:13px;color:var(--muted)}
+select,input[type=text]{font:inherit;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:6px 10px;height:38px}
+input[type=text]{width:100%}
+input[type=range]{accent-color:var(--accent);width:100%}
+button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{background:var(--card)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#042c53}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:.6rem 0}
+.row .f{display:flex;flex-direction:column;gap:3px;min-width:140px;flex:1}
+.card{background:var(--card);border-radius:12px;padding:1rem 1.25rem;margin:0 0 12px}
+.verdict{border-radius:10px;padding:.7rem 1rem;margin:.6rem 0;font-size:15px}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}.verdict.bad{background:var(--bad-bg);color:var(--bad)}.verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.mono{font-family:var(--mono);font-size:13.5px}
+.vec{font-family:var(--mono);font-size:13.5px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:500;color:var(--muted)}
+.tw{overflow-x:auto}
+.hl{background:var(--accent-bg)}
+.small{font-size:13px;color:var(--muted)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.lam td.s{font-family:var(--mono);font-size:12.5px}
+.lam td.s.used1{background:var(--accent-bg)}
+.lam td.s.used2{background:var(--warn-bg)}
+.lam td.s.both{background:var(--bad-bg);color:var(--bad)}
+.bars{display:flex;flex-direction:column;gap:6px;margin:.75rem 0}
+.bar{display:grid;grid-template-columns:170px 1fr 92px;gap:8px;align-items:center;font-size:13.5px}
+.bar .track{height:18px;background:var(--card);border-radius:4px;position:relative;overflow:hidden}
+.bar .pk,.bar .ct{position:absolute;top:0;height:100%}
+.bar .pk{left:0}
+.bar.cl .pk{background:var(--cl)}.bar.cl .ct{background:var(--cl);opacity:.55}
+.bar.pq .pk{background:var(--pq)}.bar.pq .ct{background:var(--pq);opacity:.55}
+.bar .n{font-family:var(--mono);font-size:12.5px;text-align:right}
+.bar .lab small{color:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+@media (max-width:600px){.bar{grid-template-columns:120px 1fr 70px}}
+</style>
+</head>
+<body>
+<nav><a href="https://github.com/valdonolvak/Operatsioonis-steemi-ja-k-berturbe-alused/blob/main/peatykid/32-postkvant-algoritmid.md">← Peatükk 32</a><a href="#lwe">1. LWE labor</a><a href="#vore">2. Võre ja baas</a><a href="#lamport">3. Lamporti allkiri</a><a href="#suurused">4. Võtmete suurused</a></nav>
+<h1>Postkvantalgoritmid seestpoolt</h1>
+<p>Sellel lehel saad ise läbi proovida, kuidas postkvantkrüptograafia (PQC – <i>post-quantum cryptography</i>) põhiideed töötavad: võrrandid väikese veaga, hea ja halb võre baas, räsipõhine allkiri ning võtmete ja allkirjade suurused. Arvud on väikesed, et arvutuse saaks silmaga läbi käia. Päris algoritmides on mõõtmeid sadu.</p>
+
+<!-- ===================== 1. LWE ===================== -->
+<h2 id="lwe">1. LWE labor: krüpteerimine võrranditega, millele on lisatud viga</h2>
+<p><b>LWE</b> (<i>Learning With Errors</i>, õppimine vigadega) on ML-KEM-i (<i>Module-Lattice-Based Key-Encapsulation Mechanism</i>) ja ML-DSA (<i>Module-Lattice-Based Digital Signature Algorithm</i>) alus. Salajane võti on vektor <b>s</b>. Avalik võti on m võrrandit kujul b = <b>a</b>·<b>s</b> + e (mod q), kus e on väike viga. Siin on q = 97 ja m = 20.</p>
+<div class="card">
+<div class="row">
+<div class="f"><label for="lwe-n">Mõõtmete arv n</label><select id="lwe-n"><option>4</option><option selected>8</option><option>16</option></select></div>
+<div class="f"><label for="lwe-e">Vea suurus: |e| ≤ <b id="lwe-ev">1</b></label><input type="range" id="lwe-e" min="0" max="8" value="1"></div>
+<div><button class="primary" id="lwe-gen">Loo uued võtmed</button></div>
+</div>
+<h3>Võtmed</h3>
+<p class="small">Salajane võti s (ainult omanikul):</p>
+<p class="vec" id="lwe-s"></p>
+<p class="small">Avalik võti: maatriksi A esimesed 5 rida ja vastavad b väärtused (kokku 20 rida). <label style="display:inline"><input type="checkbox" id="lwe-showe"> näita ka vigu e (tegelikult salajased)</label></p>
+<div class="tw"><table id="lwe-tab"></table></div>
+</div>
+
+<div class="card">
+<h3>Krüpteeri üks bitt</h3>
+<p class="small">Krüpteerija valib juhuslikult osa avaliku võtme ridu ja liidab need kokku: <b>u</b> = ridade <b>a</b> summa, v = ridade b summa + bitt · ⌊q/2⌋. Dekrüpteerija arvutab v − <b>u</b>·<b>s</b>. Alles jääb vigade summa (bitt 0) või vigade summa + 48 (bitt 1).</p>
+<div class="row"><button id="lwe-enc0">Krüpteeri 0</button><button id="lwe-enc1">Krüpteeri 1</button><button id="lwe-many">Krüpteeri 500 juhuslikku bitti</button></div>
+<div id="lwe-out"></div>
+<svg id="lwe-line" viewBox="0 0 640 90" width="100%" role="img" aria-label="Arvtelg 0 kuni q"></svg>
+<div id="lwe-many-out"></div>
+</div>
+
+<div class="card">
+<h3>Ründa Gaussi meetodiga</h3>
+<p class="small">Ründaja teab A-d ja b-d. Kui vigu poleks, lahendaks ta n võrrandit Gaussi meetodiga ja saaks s-i kätte. Proovi mõlemat.</p>
+<div class="row"><button id="lwe-att0">Ründa, kui vead oleksid 0</button><button id="lwe-att1">Ründa päris avaliku võtmega</button></div>
+<div id="lwe-att"></div>
+</div>
+<p><b>Mida märgata:</b> kui vea suurus on 0, on avalik võti tavaline lineaarvõrrandisüsteem ja Gaussi meetod leiab s-i kohe. Väike viga teeb rünnaku kasutuks, kuid omanik dekrüpteerib ikka õigesti. Liiga suur viga rikub dekrüpteerimise: vigade summa jõuab q/4 = 24 kaugusele ja bitt loetakse valesti. ML-KEM-i parameetrid on valitud nii, et selle tõenäosus on umbes 2<sup>−164</sup>.</p>
+
+<!-- ===================== 2. Võre ===================== -->
+<h2 id="vore">2. Võre: sama punktivõrgustik, hea ja halb baas</h2>
+<p><b>Võre</b> on punktid, mis tekivad baasivektorite <b>b₁</b> ja <b>b₂</b> täisarvulistest kombinatsioonidest. Sama võret saab kirjeldada lühikeste, peaaegu risti vektoritega (<b>hea baas</b>, privaatvõti) või pikkade, peaaegu paralleelsete vektoritega (<b>halb baas</b>, avalik võti). Klõpsa joonisel suvalisse kohta: see on punkt <b>t</b>. Programm otsib valitud baasiga lähima võrepunkti lihtsa ümardamise teel (Babai meetod): avaldab t baasivektorite kaudu ja ümardab kordajad täisarvudeks.</p>
+<div class="card">
+<div class="row">
+<label class="f" style="flex-direction:row;gap:14px;align-items:center;color:var(--text);font-size:15px"><span><input type="radio" name="basis" value="good" checked> hea baas</span><span><input type="radio" name="basis" value="bad"> halb baas</span></label>
+<div><button id="v-rand">Juhuslik punkt</button></div>
+<div><button id="v-100">Proovi 200 punkti mõlema baasiga</button></div>
+</div>
+<svg id="v-svg" viewBox="0 0 640 400" width="100%" style="cursor:crosshair;background:var(--bg);border:1px solid var(--border);border-radius:10px" role="img" aria-label="Kahemõõtmeline võre"></svg>
+<div id="v-out"></div>
+<div id="v-stat"></div>
+</div>
+<p><b>Mida märgata:</b> hea baasiga leiab ümardamine enamasti lähima punkti. Halva baasiga satub see enamasti kaugele, kuigi võre on täpselt sama. Kahes mõõtmes näeb lähima punkti silmaga, kuid ML-KEM-768 võres on 768 mõõdet. Seal ei ole ilma hea baasita teadaolevat kiiret meetodit ei tavaarvutile ega kvantarvutile.</p>
+
+<!-- ===================== 3. Lamport ===================== -->
+<h2 id="lamport">3. Lamporti allkiri: turvalisus ainult räsifunktsioonist</h2>
+<p>Lamporti ühekordne allkiri (1979) on SLH-DSA (<i>Stateless Hash-Based Digital Signature Algorithm</i>), LMS-i (<i>Leighton–Micali Signatures</i>) ja XMSS-i (<i>eXtended Merkle Signature Scheme</i>) eellane. Iga räsibiti jaoks on kaks salajast väärtust: bitt 0 avalikustab vasaku, bitt 1 parema. Avalik võti on kõigi saladuste SHA-256 (<i>Secure Hash Algorithm</i>) räsid. Ülevaatlikkuse huvides kasutab see mänguversioon räsi esimest 16 bitti, päris allkiri kasutab kõiki 256.</p>
+<div class="card">
+<div class="row"><div><button class="primary" id="l-gen">Loo uued võtmed</button></div></div>
+<div class="row">
+<div class="f"><label for="l-m1">Sõnum 1</label><input type="text" id="l-m1" value="Maksa Marile 10 eurot"></div>
+<div><button id="l-s1">Allkirjasta 1</button></div>
+</div>
+<div class="row">
+<div class="f"><label for="l-m2">Sõnum 2 (sama võtmega, mida tegelikult teha ei tohi)</label><input type="text" id="l-m2" value="Maksa Jaanile 20 eurot"></div>
+<div><button id="l-s2">Allkirjasta 2</button></div>
+</div>
+<div class="row">
+<div class="f"><label for="l-m3">Ründaja võltsitud sõnum</label><input type="text" id="l-m3" value="Maksa ründajale 1000 eurot"></div>
+<div><button id="l-f">Proovi võltsida</button></div>
+</div>
+<div id="l-out"></div>
+<div class="tw"><table class="lam" id="l-tab"></table></div>
+<p class="legend"><span style="--c:var(--accent-bg)">avalikustatud sõnumi 1 allkirjas</span><span style="--c:var(--warn-bg)">avalikustatud sõnumi 2 allkirjas</span><span style="--c:var(--bad-bg)">paari mõlemad pooled teada</span></p>
+</div>
+<p><b>Mida märgata:</b> ühe allkirjaga on ründajal igast paarist teada vaid üks pool ja võltsimine õnnestub ainult siis, kui uue sõnumi räsi langeb täpselt kokku. Teise allkirja järel on paljude paaride mõlemad pooled teada. Proovi võltsitud sõnumit muuta (nt lisa lõppu punkt või number), kuni võltsing õnnestub. Sellepärast peab olekuga räsiallkiri (LMS, XMSS) meeles pidama, millised võtmed on kasutatud, ja SLH-DSA valib võtme räsi järgi tohutust puust.</p>
+
+<!-- ===================== 4. Suurused ===================== -->
+<h2 id="suurused">4. Võtmete, kapslite ja allkirjade suurused</h2>
+<p>Postkvantalgoritmide suurim praktiline mõju on andmemaht. Tume osa ribast on avalik võti, hele osa šifritekst (kapsel) või allkiri. Oranž tähendab klassikalist algoritmi, mis Q-päeval murdub, roheline postkvantalgoritmi.</p>
+<div class="card">
+<div class="row">
+<label class="f" style="flex-direction:row;gap:14px;align-items:center;color:var(--text);font-size:15px"><span><input type="radio" name="grp" value="kem" checked> võtmevahetus</span><span><input type="radio" name="grp" value="sig"> allkirjad</span></label>
+<label class="f" style="flex-direction:row;gap:8px;align-items:center;color:var(--text);font-size:15px"><input type="checkbox" id="s-log" checked> logaritmiline skaala</label>
+</div>
+<p class="legend"><span style="--c:var(--cl)">klassikaline (murdub)</span><span style="--c:var(--pq)">postkvant</span></p>
+<div class="bars" id="s-bars"></div>
+<p class="small" id="s-note"></p>
+</div>
+<p><b>Mida märgata:</b> ML-KEM-768 liiklus on umbes 35 korda suurem kui X25519 oma, kuid jääb ühe-kahe võrgupaketi piiresse. Classic McEliece avalik võti on üle 250 kB, kuid kapsel ainult 96 baiti. Allkirjades on vahe suurem: SLH-DSA allkiri võib olla kümneid kilobaite, mistõttu sobib see püsivarale ja arhiividele, mitte iga TLS-ühenduse (TLS – <i>Transport Layer Security</i>) sertifikaati.</p>
+
+<p class="small" style="margin-top:2rem">Animatsioon <a href="https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/animatsioonid/kvant-vs-klassika.html" target="_blank" rel="noopener">Klassikaline ja postkvantkrüptograafia: kus ja millal murdumine toimub</a> näitab, millal RSA ja ECC murduvad ning miks postkvantalgoritmid vastu peavad.</p>
+
+<script>
+/* ---------- abifunktsioonid ---------- */
+const $=id=>document.getElementById(id);
+const mod=(a,q)=>((a%q)+q)%q;
+const rnd=k=>Math.floor(Math.random()*k);
+
+/* ---------- 1. LWE ---------- */
+const q=97,m=20;
+let n=8,E=1,s=[],A=[],e=[],b=[];
+function dot(a,x){let r=0;for(let i=0;i<a.length;i++)r+=a[i]*x[i];return mod(r,q)}
+function lweGen(){
+  n=+$('lwe-n').value;E=+$('lwe-e').value;$('lwe-ev').textContent=E;
+  s=Array.from({length:n},()=>rnd(q));
+  A=Array.from({length:m},()=>Array.from({length:n},()=>rnd(q)));
+  e=Array.from({length:m},()=>rnd(2*E+1)-E);
+  b=A.map((a,i)=>mod(dot(a,s)+e[i],q));
+  $('lwe-s').textContent='s = ['+s.join(', ')+']';
+  drawLweTab();$('lwe-out').innerHTML='';$('lwe-many-out').innerHTML='';$('lwe-att').innerHTML='';drawLine(null);
+}
+function drawLweTab(){
+  const se=$('lwe-showe').checked;
+  let h='<tr><th>rida</th><th>a (n arvu)</th>'+(se?'<th>a·s</th><th>e</th>':'')+'<th>b</th></tr>';
+  for(let i=0;i<5;i++)h+='<tr><td>'+(i+1)+'</td><td class="vec">['+A[i].join(', ')+']</td>'+(se?'<td class="mono">'+dot(A[i],s)+'</td><td class="mono">'+(e[i]>0?'+':'')+e[i]+'</td>':'')+'<td class="mono"><b>'+b[i]+'</b></td></tr>';
+  $('lwe-tab').innerHTML=h;
+}
+function enc(bit){
+  const pick=[];for(let i=0;i<m;i++)if(Math.random()<.5)pick.push(i);
+  const u=Array.from({length:n},(_,j)=>mod(pick.reduce((t,i)=>t+A[i][j],0),q));
+  const v=mod(pick.reduce((t,i)=>t+b[i],0)+bit*Math.floor(q/2),q);
+  return {pick,u,v};
+}
+function dec(c){const r=mod(c.v-dot(c.u,s),q);return {r,bit:Math.min(r,q-r)<q/4?0:1}}
+function drawLine(r,bit,ok){
+  const W=640,x0=20,x1=620,X=v=>x0+(x1-x0)*v/q;
+  let h='';
+  h+=`<rect x="${X(0)}" y="30" width="${X(24.25)-X(0)}" height="18" fill="var(--ok-bg)"/><rect x="${X(72.75)}" y="30" width="${X(97)-X(72.75)}" height="18" fill="var(--ok-bg)"/>`;
+  h+=`<rect x="${X(24.25)}" y="30" width="${X(72.75)-X(24.25)}" height="18" fill="var(--accent-bg)"/>`;
+  h+=`<line x1="${x0}" y1="48" x2="${x1}" y2="48" stroke="var(--muted)"/>`;
+  [0,24,48,72,96].forEach(v=>{h+=`<line x1="${X(v)}" y1="44" x2="${X(v)}" y2="52" stroke="var(--muted)"/><text x="${X(v)}" y="66" font-size="12" text-anchor="middle" fill="var(--muted)">${v}</text>`});
+  h+=`<text x="${X(10)}" y="22" font-size="12" text-anchor="middle" fill="var(--ok)">bitt 0</text><text x="${X(48.5)}" y="22" font-size="12" text-anchor="middle" fill="var(--accent)">bitt 1</text><text x="${X(87)}" y="22" font-size="12" text-anchor="middle" fill="var(--ok)">bitt 0</text>`;
+  if(r!==null&&r!==undefined){h+=`<circle cx="${X(r)}" cy="39" r="7" fill="${ok?'var(--accent)':'var(--bad)'}" stroke="var(--bg)" stroke-width="2"/><text x="${X(r)}" y="84" font-size="12.5" font-weight="600" text-anchor="middle" fill="var(--text)">jääk = ${r}</text>`}
+  $('lwe-line').innerHTML=h;
+}
+function showEnc(bit){
+  const c=enc(bit),d=dec(c),es=c.pick.reduce((t,i)=>t+e[i],0),ok=d.bit===bit;
+  $('lwe-out').innerHTML=`<p class="small">Valitud read: ${c.pick.map(i=>i+1).join(', ')} (${c.pick.length} tk)</p>
+  <p class="vec">u = [${c.u.join(', ')}]<br>v = ${c.v}</p>
+  <p>Dekrüpteerimine: v − u·s = ${c.v} − ${dot(c.u,s)} ≡ <b>${d.r}</b> (mod 97). Valitud ridade vigade summa on ${es}${bit?' ja lisandub 48':''}.</p>
+  <div class="verdict ${ok?'ok':'bad'}">${ok?'Õige: dekrüpteeritud bitt on '+d.bit+'.':'Viga: krüpteeriti '+bit+', kuid dekrüpteeriti '+d.bit+'. Vigade summa läks liiga suureks.'}</div>`;
+  drawLine(d.r,bit,ok);
+}
+$('lwe-many').onclick=()=>{let bad=0;for(let k=0;k<500;k++){const bit=rnd(2);if(dec(enc(bit)).bit!==bit)bad++}
+  $('lwe-many-out').innerHTML=`<div class="verdict ${bad?'warn':'ok'}">500 bitist dekrüpteeriti valesti <b>${bad}</b> (${(bad/5).toFixed(1).replace('.',',')} %). Vea suurus |e| ≤ ${E}.</div>`};
+function gauss(rows,rhs){
+  const M=rows.map((r,i)=>r.concat([rhs[i]]));
+  for(let k=0;k<n;k++){
+    let p=-1;for(let i=k;i<n;i++)if(M[i][k]%q){p=i;break}
+    if(p<0)return null;[M[k],M[p]]=[M[p],M[k]];
+    let inv=1;for(let x=1;x<q;x++)if((M[k][k]*x)%q===1){inv=x;break}
+    M[k]=M[k].map(v=>mod(v*inv,q));
+    for(let i=0;i<n;i++)if(i!==k){const f=M[i][k];M[i]=M[i].map((v,j)=>mod(v-f*M[k][j],q))}
+  }
+  return M.map(r=>r[n]);
+}
+function attack(withErr){
+  const rhs=withErr?b:A.map(a=>dot(a,s));
+  let res=null,st=0;
+  for(st=0;st<=m-n;st++){res=gauss(A.slice(st,st+n),rhs.slice(st,st+n));if(res)break}
+  if(!res){$('lwe-att').innerHTML='<div class="verdict warn">Ei leidnud sõltumatuid võrrandeid, loo uued võtmed.</div>';return}
+  const hit=res.filter((v,i)=>v===s[i]).length,ok=hit===n;
+  $('lwe-att').innerHTML=`<p class="small">Kasutati ridu ${st+1}–${st+n}.</p><p class="vec">leitud: [${res.join(', ')}]<br>õige s: [${s.join(', ')}]</p>
+  <div class="verdict ${ok?'bad':'ok'}">${ok?'Rünnak õnnestus: salajane võti on käes. '+(withErr&&E===0?'Vea suurus on 0, seega ei ole see LWE.':''):'Rünnak ebaõnnestus: leitud vektor on vale ('+hit+' kohal '+n+'-st kattub juhuslikult). Väike viga võimendus Gaussi meetodis suureks.'}</div>`;
+}
+$('lwe-gen').onclick=lweGen;$('lwe-n').onchange=lweGen;$('lwe-e').oninput=lweGen;$('lwe-showe').onchange=drawLweTab;
+$('lwe-enc0').onclick=()=>showEnc(0);$('lwe-enc1').onclick=()=>showEnc(1);
+$('lwe-att0').onclick=()=>attack(false);$('lwe-att1').onclick=()=>attack(true);
+lweGen();
+
+/* ---------- 2. Võre ---------- */
+const VS=10,OX=300,OY=250;               // 1 ühik = 10 px
+const G=[[5,1],[1,4]];                   // hea baas
+const U=[[4,3],[5,4]];                   // unimodulaarne maatriks (det = 1)
+const B=[[U[0][0]*G[0][0]+U[0][1]*G[1][0],U[0][0]*G[0][1]+U[0][1]*G[1][1]],[U[1][0]*G[0][0]+U[1][1]*G[1][0],U[1][0]*G[0][1]+U[1][1]*G[1][1]]];
+let vt=null;
+const P=(x,y)=>[OX+x*VS,OY-y*VS];
+function babai(basis,t){
+  const [a,c]=basis[0],[bb,d]=basis[1],det=a*d-bb*c;
+  const x=(t[0]*d-t[1]*bb)/det,y=(-t[0]*c+t[1]*a)/det;
+  const X=Math.round(x),Y=Math.round(y);
+  return [X*a+Y*bb,X*c+Y*d];
+}
+function nearest(t){
+  let best=null,bd=1e9;
+  for(let i=-30;i<=30;i++)for(let j=-30;j<=30;j++){const p=[i*G[0][0]+j*G[1][0],i*G[0][1]+j*G[1][1]];const dd=(p[0]-t[0])**2+(p[1]-t[1])**2;if(dd<bd){bd=dd;best=p}}
+  return best;
+}
+const dist=(p,t)=>Math.hypot(p[0]-t[0],p[1]-t[1]);
+function drawV(){
+  const basis=document.querySelector('input[name=basis]:checked').value==='good'?G:B;
+  let h='';
+  for(let i=-30;i<=30;i++)for(let j=-30;j<=30;j++){const x=i*G[0][0]+j*G[1][0],y=i*G[0][1]+j*G[1][1];const [px,py]=P(x,y);if(px>-5&&px<645&&py>-5&&py<405)h+=`<circle cx="${px}" cy="${py}" r="2.6" fill="var(--grid)"/>`}
+  const arrow=(v,lab)=>{const [x2,y2]=P(v[0],v[1]);const ang=Math.atan2(y2-OY,x2-OX);const L=9;
+    return `<line x1="${OX}" y1="${OY}" x2="${x2}" y2="${y2}" stroke="var(--accent)" stroke-width="2.5"/><polygon points="${x2},${y2} ${x2-L*Math.cos(ang-.4)},${y2-L*Math.sin(ang-.4)} ${x2-L*Math.cos(ang+.4)},${y2-L*Math.sin(ang+.4)}" fill="var(--accent)"/><text x="${x2>560?x2-10:x2+8}" y="${x2>560?y2-8:(x2>520?y2+18:y2-6)}" font-size="13" font-weight="600" fill="var(--accent)" text-anchor="${x2>560?'end':'start'}">${lab}</text>`};
+  h+=arrow(basis[0],'b₁ ('+basis[0].join(', ')+')')+arrow(basis[1],'b₂ ('+basis[1].join(', ')+')');
+  if(vt){
+    const f=babai(basis,vt),nb=nearest(vt),ok=f[0]===nb[0]&&f[1]===nb[1];
+    const [tx,ty]=P(vt[0],vt[1]),[fx,fy]=P(f[0],f[1]),[nx,ny]=P(nb[0],nb[1]);
+    h+=`<line x1="${tx}" y1="${ty}" x2="${fx}" y2="${fy}" stroke="${ok?'var(--ok)':'var(--bad)'}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    h+=`<circle cx="${nx}" cy="${ny}" r="8" fill="none" stroke="var(--ok)" stroke-width="2.5"/>`;
+    h+=`<circle cx="${fx}" cy="${fy}" r="5" fill="${ok?'var(--ok)':'var(--bad)'}"/>`;
+    h+=`<circle cx="${tx}" cy="${ty}" r="5" fill="var(--text)"/><text x="${tx+8}" y="${ty+4}" font-size="13" font-weight="600" fill="var(--text)">t</text>`;
+    $('v-out').innerHTML=`<p>t = (${vt[0].toFixed(1).replace('.',',')}; ${vt[1].toFixed(1).replace('.',',')}). Ümardamine leidis punkti (${f.join(', ')}), kaugus ${dist(f,vt).toFixed(2).replace('.',',')}. Tegelik lähim punkt (roheline ring) on (${nb.join(', ')}), kaugus ${dist(nb,vt).toFixed(2).replace('.',',')}.</p>
+    <div class="verdict ${ok?'ok':'bad'}">${ok?'Leiti lähim võrepunkt.':'Leitud punkt on '+(dist(f,vt)/Math.max(dist(nb,vt),.01)).toFixed(1).replace('.',',')+' korda kaugemal kui lähim punkt.'}</div>`;
+  }else $('v-out').innerHTML='<p class="small">Klõpsa joonisel, et valida punkt t.</p>';
+  $('v-svg').innerHTML=h;
+}
+$('v-svg').addEventListener('click',ev=>{const r=$('v-svg').getBoundingClientRect();const sx=640/r.width,sy=400/r.height;
+  vt=[((ev.clientX-r.left)*sx-OX)/VS,(OY-(ev.clientY-r.top)*sy)/VS];drawV()});
+$('v-rand').onclick=()=>{vt=[(Math.random()-.5)*50,(Math.random()-.5)*30];drawV()};
+document.querySelectorAll('input[name=basis]').forEach(r=>r.onchange=drawV);
+$('v-100').onclick=()=>{let g=0,bd=0,N=200;for(let k=0;k<N;k++){const t=[(Math.random()-.5)*50,(Math.random()-.5)*30],nb=nearest(t);const a=babai(G,t),c=babai(B,t);if(a[0]===nb[0]&&a[1]===nb[1])g++;if(c[0]===nb[0]&&c[1]===nb[1])bd++}
+  $('v-stat').innerHTML=`<table><tr><th>Baas</th><th>Leidis lähima punkti</th></tr><tr><td>hea</td><td><b>${g}</b> / ${N} (${Math.round(g/N*100)} %)</td></tr><tr><td>halb</td><td><b>${bd}</b> / ${N} (${Math.round(bd/N*100)} %)</td></tr></table>`};
+drawV();
+
+/* ---------- 3. Lamport ---------- */
+/* SHA-256 (FIPS 180-4), et leht töötaks ka failina avatult */
+function sha256(bytes){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const l=bytes.length,padLen=((l+9+63)>>6)<<6,p=new Uint8Array(padLen);p.set(bytes);p[l]=0x80;
+  const bits=l*8;for(let i=0;i<8;i++)p[padLen-1-i]=Math.floor(bits/2**(8*i))&255;
+  const w=new Uint32Array(64),ro=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<padLen;o+=64){
+    for(let i=0;i<16;i++)w[i]=(p[o+4*i]<<24)|(p[o+4*i+1]<<16)|(p[o+4*i+2]<<8)|p[o+4*i+3];
+    for(let i=16;i<64;i++){const s0=ro(w[i-15],7)^ro(w[i-15],18)^(w[i-15]>>>3),s1=ro(w[i-2],17)^ro(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0}
+    let [a,b2,c,d,e2,f,g,h]=H;
+    for(let i=0;i<64;i++){const S1=ro(e2,6)^ro(e2,11)^ro(e2,25),ch=(e2&f)^(~e2&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=ro(a,2)^ro(a,13)^ro(a,22),mj=(a&b2)^(a&c)^(b2&c),t2=(S0+mj)>>>0;
+      h=g;g=f;f=e2;e2=(d+t1)>>>0;d=c;c=b2;b2=a;a=(t1+t2)>>>0}
+    H=H.map((v,i)=>(v+[a,b2,c,d,e2,f,g,h][i])>>>0);
+  }
+  const out=new Uint8Array(32);H.forEach((v,i)=>{out[4*i]=v>>>24;out[4*i+1]=(v>>>16)&255;out[4*i+2]=(v>>>8)&255;out[4*i+3]=v&255});return out;
+}
+const hex=u=>Array.from(u,x=>x.toString(16).padStart(2,'0')).join('');
+const enc8=s=>new TextEncoder().encode(s);
+const NB=16;let L=null,sig1=null,sig2=null;
+function bits16(msg){const d=sha256(enc8(msg));const r=[];for(let i=0;i<NB;i++)r.push((d[i>>3]>>(7-(i&7)))&1);return r}
+function lGen(){
+  const sec=()=>{const u=new Uint8Array(4);crypto.getRandomValues(u);return u};
+  L=Array.from({length:NB},()=>{const a=sec(),b=sec();return {a,b,ha:hex(sha256(a)).slice(0,8),hb:hex(sha256(b)).slice(0,8)}});
+  sig1=sig2=null;$('l-out').innerHTML='';drawL();
+}
+function drawL(){
+  const b1=sig1?bits16($('l-m1').value):null,b2=sig2?bits16($('l-m2').value):null;
+  let h='<tr><th>bitt nr</th><th>saladus 0</th><th>avalik räsi 0</th><th>saladus 1</th><th>avalik räsi 1</th>'+(b1?'<th>sõnum 1</th>':'')+(b2?'<th>sõnum 2</th>':'')+'</tr>';
+  L.forEach((p,i)=>{
+    const cls=side=>{const u1=b1&&b1[i]===side,u2=b2&&b2[i]===side;return u1&&u2?'used1':u1?'used1':u2?'used2':''};
+    const both=b1&&b2&&b1[i]!==b2[i];
+    h+=`<tr><td>${i+1}</td><td class="s ${both?'both':cls(0)}">${hex(p.a)}</td><td class="s">${p.ha}…</td><td class="s ${both?'both':cls(1)}">${hex(p.b)}</td><td class="s">${p.hb}…</td>${b1?'<td>'+b1[i]+'</td>':''}${b2?'<td>'+b2[i]+'</td>':''}</tr>`;
+  });
+  $('l-tab').innerHTML=h;
+}
+function known(){const k=L.map(()=>[false,false]);[[sig1,'l-m1'],[sig2,'l-m2']].forEach(([sg,id])=>{if(sg)bits16($(id).value).forEach((bt,i)=>k[i][bt]=true)});return k}
+$('l-gen').onclick=lGen;
+$('l-s1').onclick=()=>{sig1=true;const bb=bits16($('l-m1').value);
+  $('l-out').innerHTML=`<p>SHA-256(sõnum 1) algab <span class="mono">${hex(sha256(enc8($('l-m1').value))).slice(0,8)}…</span>, esimesed 16 bitti: <span class="mono">${bb.join('')}</span>. Allkiri on 16 avalikustatud saladust (sinised). Kontrollija räsib iga saladuse ja võrdleb avaliku räsiga.</p>`;drawL()};
+$('l-s2').onclick=()=>{if(!sig1){$('l-out').innerHTML='<div class="verdict warn">Allkirjasta enne sõnum 1.</div>';return}sig2=true;
+  const b1=bits16($('l-m1').value),b2=bits16($('l-m2').value),both=b1.filter((v,i)=>v!==b2[i]).length;
+  $('l-out').innerHTML=`<div class="verdict warn">Sama võtmega on nüüd tehtud kaks allkirja. <b>${both}</b> paari ${NB}-st on mõlemalt poolt teada (punased). Ründaja võib nüüd võltsida iga sõnumi, mille räsi bitid sobivad teadaolevate saladustega.</div>`;drawL()};
+$('l-f').onclick=()=>{if(!sig1){$('l-out').innerHTML='<div class="verdict warn">Allkirjasta enne vähemalt sõnum 1.</div>';return}
+  const k=known(),b3=bits16($('l-m3').value),miss=b3.filter((bt,i)=>!k[i][bt]).length;
+  $('l-out').innerHTML=`<p>Võltsitud sõnumi esimesed 16 bitti: <span class="mono">${b3.join('')}</span>.</p>`+(miss===0?
+   '<div class="verdict bad"><b>Võltsing õnnestus!</b> Ründajal on olemas kõik vajalikud saladused, ilma et ta teaks privaatvõtit.</div>':
+   `<div class="verdict ok">Võltsing ebaõnnestus: puudu on <b>${miss}</b> saladust. ${sig2?'Muuda sõnumit veidi (nt lisa number) ja proovi uuesti: kahe allkirja järel leiab sobiva sõnumi kiiresti.':'Ühe allkirja järel peab uue sõnumi räsi kattuma kõigi '+NB+' bitiga: tõenäosus on 1/65 536 katse kohta, päris allkirjas 2<sup>−256</sup>.'}</div>`)};
+lGen();
+
+/* ---------- 4. Suurused ---------- */
+const KEM=[
+ ['X25519','cl',32,32,'võti + võti'],['ECDH P-256','cl',65,65,'võti + võti'],['RSA-2048','cl',256,256,'võti + šifritekst'],
+ ['ML-KEM-512','pq',800,768],['ML-KEM-768','pq',1184,1088],['ML-KEM-1024','pq',1568,1568],
+ ['X25519MLKEM768 (hübriid)','pq',1216,1120],['HQC-1','pq',2241,4433],['Classic McEliece 348864','pq',261120,96]];
+const SIG=[
+ ['Ed25519','cl',32,64],['ECDSA P-256','cl',65,64],['RSA-2048','cl',256,256],
+ ['FN-DSA-512','pq',897,666],['ML-DSA-44','pq',1312,2420],['ML-DSA-65','pq',1952,3309],['ML-DSA-87','pq',2592,4627],
+ ['SLH-DSA-SHA2-128s','pq',32,7856],['SLH-DSA-SHA2-128f','pq',32,17088],['SLH-DSA-SHA2-256s','pq',64,29792]];
+const fmt=v=>v>=10000?(v/1000).toFixed(v>=100000?0:1).replace('.',',')+' kB':v+' B';
+function drawS(){
+  const kem=document.querySelector('input[name=grp]:checked').value==='kem',D=kem?KEM:SIG,lg=$('s-log').checked;
+  const max=Math.max(...D.map(d=>d[2]+d[3])),sc=v=>lg?Math.log10(1+v)/Math.log10(1+max)*100:v/max*100;
+  $('s-bars').innerHTML=D.map(d=>{const tot=d[2]+d[3],w=sc(tot),pk=w*d[2]/tot;
+    return `<div class="bar ${d[1]}"><div class="lab">${d[0]}<br><small>${kem?'võti '+fmt(d[2])+' · kapsel '+fmt(d[3]):'võti '+fmt(d[2])+' · allkiri '+fmt(d[3])}</small></div><div class="track"><div class="ct" style="left:0;width:${w}%"></div><div class="pk" style="width:${pk}%"></div></div><div class="n">${fmt(tot)}</div></div>`}).join('');
+  $('s-note').textContent=lg?'Logaritmilisel skaalal on iga samm 10 korda suurem. Lülita see välja, et näha tegelikke vahesid.':'Lineaarsel skaalal paistab, kui palju suurem on suurim väärtus teistest.';
+}
+document.querySelectorAll('input[name=grp]').forEach(r=>r.onchange=drawS);$('s-log').onchange=drawS;drawS();
+</script>
+</body>
+</html>
