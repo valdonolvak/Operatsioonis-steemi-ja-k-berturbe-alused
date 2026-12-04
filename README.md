@@ -40,7 +40,7 @@ See õppematerjal annab operatsioonisüsteemide (OS) teooria alused Windowsi nä
 22. [UUS: Küberturve tänapäeva Windowsis](peatykid/22-kuberturve.md)
 23. [UUS: Windows, Linux ja macOS võrdluses](peatykid/23-windows-linux-macos.md)
 
-### III osa. Küberturbe alused (ptk 24–31)
+### III osa. Küberturbe alused (ptk 24–32)
 
 24. [UUS: Küberturbe põhimõisted ja ründevektorid](peatykid/24-kuberturbe-pohimoisted.md)
 25. [UUS: Krüptograafia ajalugu ja põhimõisted](peatykid/25-kruptograafia-ajalugu.md)
@@ -50,6 +50,7 @@ See õppematerjal annab operatsioonisüsteemide (OS) teooria alused Windowsi nä
 29. [UUS: Digiallkiri, sertifikaadid, PKI ja TLS](peatykid/29-digiallkiri-pki-tls.md)
 30. [UUS: Postkvantkrüptograafia ja krüptograafia tulevik](peatykid/30-postkvantkruptograafia.md)
 31. [UUS: Küberturbe õigus- ja juhtimisraamistik](peatykid/31-oigus-ja-juhtimisraamistik.md)
+32. [UUS: Postkvantkrüptograafia matemaatika, algoritmid ja tehnoloogiad](peatykid/32-postkvant-algoritmid.md)
 
 ### Laborid
 
@@ -91,4 +92,4 @@ Animeeritud joonised asuvad kaustas [`animatsioonid/`](animatsioonid/). SVG-fail
 
 Materjal järgib Einar Kroghi õpiku *An Introduction to Windows Operating System* (2. tr, Bookboon 2017) sisukorda; tekst on ajakohastatud 2026. aasta seisu järgi. Allikad on iga peatüki lõpus ja koondatult failis [allikad.md](peatykid/allikad.md).
 
-Seis: november 2026.
+Seis: detsember 2026.
