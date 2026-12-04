@@ -60,6 +60,11 @@
 | edasine salastatus | forward secrecy | vana liiklus jääb kaitstuks ka pärast privaatvõtme leket |
 | HMAC | hash-based message authentication code | salajase võtmega arvutatud räsi |
 | hübriidkrüpteerimine | hybrid encryption | asümmeetriline võtmevahetus + sümmeetriline krüpteerimine |
+| hüperpuu | hypertree | puude puu, millel põhineb olekuta räsiallkiri SLH-DSA |
+| kaudne tagasilükkamine | implicit rejection | vale kapsli korral tagastab KEM juhusliku näiva võtme, mitte veateate |
+| kvantvõtmejaotus | quantum key distribution (QKD) | võtme loomine footonitega, pealtkuulamine muudab olekut |
+| LWE | learning with errors | võrrandid b = A·s + e väikese veaga; võrepõhise krüptograafia alus |
+| Merkle puu | Merkle tree | räsipuu, mille juur seob palju ühekordseid võtmeid üheks avalikuks võtmeks |
 | postkvantkrüptograafia | post-quantum cryptography (PQC) | kvantarvuti vastu kindlad algoritmid (ML-KEM, ML-DSA) |
 | räsifunktsioon | hash function | ühesuunaline, fikseeritud pikkusega andmete sõrmejälg |
 | ründevektor | attack vector | tee, mida mööda ründaja süsteemi jõuab |
@@ -67,7 +72,10 @@
 | sool | salt | juhuslik väärtus, mis lisatakse paroolile enne räsimist |
 | sümmeetriline krüptograafia | symmetric cryptography | sama võti krüpteerimiseks ja dekrüpteerimiseks |
 | šifritekst | ciphertext | krüpteeritud, ilma võtmeta loetamatud andmed |
+| võre | lattice | baasivektorite täisarvuliste kombinatsioonide punktivõrgustik |
+| võtmekapseldus | key encapsulation mechanism (KEM) | juhusliku saladuse saatmine saaja avaliku võtmega (ML-KEM) |
 | võtmevahetus | key exchange | ühise saladuse loomine avalikus võrgus (DH, ML-KEM) |
+| ühekordne allkiri | one-time signature (OTS) | allkirjavõti, mida tohib kasutada ainult üks kord (Lamport, WOTS) |
 
 ---
 

@@ -1,4 +1,4 @@
-[← 30. UUS: Postkvantkrüptograafia ja krüptograafia tulevik](30-postkvantkruptograafia.md) · [Sisukord](../README.md)
+[← 30. UUS: Postkvantkrüptograafia ja krüptograafia tulevik](30-postkvantkruptograafia.md) · [Sisukord](../README.md) · [32. UUS: Postkvantkrüptograafia matemaatika, algoritmid ja tehnoloogiad →](32-postkvant-algoritmid.md)
 
 ## 31. UUS: Küberturbe õigus- ja juhtimisraamistik
 
@@ -408,4 +408,4 @@ Vasta: milline oli Lynise hardening index? Milline leid on kõige suurema riskig
 
 ---
 
-[← 30. UUS: Postkvantkrüptograafia ja krüptograafia tulevik](30-postkvantkruptograafia.md) · [Sisukord](../README.md)
+[← 30. UUS: Postkvantkrüptograafia ja krüptograafia tulevik](30-postkvantkruptograafia.md) · [Sisukord](../README.md) · [32. UUS: Postkvantkrüptograafia matemaatika, algoritmid ja tehnoloogiad →](32-postkvant-algoritmid.md)
