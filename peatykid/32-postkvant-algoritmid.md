@@ -49,6 +49,10 @@ Tabelis on lisaks kasutatud lühendid FN-DSA (*FFT over NTRU-Lattice-Based Digit
 
 Tavakasutuseks soovitatakse taset 3. Riigisaladuste ja väga pika säilitusajaga andmete jaoks kasutatakse taset 5.
 
+![Animatsioon: klassikaline ja postkvantkrüptograafia, kus ja millal murdumine toimub](../animatsioonid/kvant-vs-klassika.svg)
+
+**Animatsioon:** [Klassikaline ja postkvantkrüptograafia: kus ja millal murdumine toimub](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/animatsioonid/kvant-vs-klassika.html) võrdleb RSA-d ja ECC-d (*Elliptic Curve Cryptography*) ML-KEM-i ja ML-DSA-ga. See näitab, kuidas ründaja salvestab liiklust juba täna, millise kvantarvuti võimekuse juures murdub esimesena ECC ja seejärel RSA ning miks postkvantalgoritmid ja hübriidvõtmevahetus vastu peavad.
+
 ### 32.2 Võred: geomeetria, mis jääb kvantarvutile raskeks
 
 **Võre** (*lattice*) on punktide võrgustik, mis tekib, kui liita mõne baasivektori täisarvulisi kordseid. Tasandil on võre nagu ruuduline või kaldus vihikuleht: kaks baasivektorit **b₁** ja **b₂** ning punktid kujul 3·**b₁** − 2·**b₂**.
@@ -87,7 +91,7 @@ ML-KEM-is on n = 256 ja q = 3329, k on 2, 3 või 4. Polünoomide korrutamiseks k
 
 **NTRU** (1996) on vanem võrepõhine perekond, millel põhineb allkirjaalgoritm FN-DSA (endine Falcon) ja OpenSSH-s alates 2022. aastast kasutatud võtmevahetus sntrup761.
 
-> 🖱️ **Proovi ise:** praktilise ülesande skript `lwe_mangu.py` krüpteerib LWE abil bitte ja näitab, kuidas Gaussi meetod leiab salajase vektori ilma veata, kuid veaga ei leia.
+> 🖱️ **Proovi ise:** [LWE labor](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/32-postkvant.html#lwe). Krüpteeri bitte, muuda vea suurust ja vaata, millal dekrüpteerimine eksib ning miks Gaussi meetod veaga võrrandeid ei lahenda. [Võre ja baas](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/32-postkvant.html#vore): klõpsa võrel punkti ja võrdle, kuidas hea ja halb baas lähimat võrepunkti leiavad. Sama LWE katse on ka praktilise ülesande skriptis `lwe_mangu.py`.
 
 ### 32.3 ML-KEM: võtmekapseldus sammhaaval
 
@@ -166,6 +170,8 @@ Räsipõhiste allkirjade turvalisus tugineb **ainult räsifunktsioonile** (SHA-2
 3. Kontrollija räsib avalikustatud saladused ja võrdleb neid avaliku võtmega.
 
 Allkiri on **ühekordne**: igas allkirjas avalikustatakse pool saladustest. Kahe erineva sõnumi allkirjast saab ründaja juba paljude paaride mõlemad pooled ja võib võltsida kolmandale sõnumile allkirja.
+
+> 🖱️ **Proovi ise:** [Lamporti allkiri](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/32-postkvant.html#lamport). Allkirjasta kaks sõnumit sama võtmega ja proovi seejärel ründajana kolmandat sõnumit võltsida.
 
 **Winternitzi allkiri** (WOTS – *Winternitz One-Time Signature*) teeb allkirja väiksemaks **räsiahelate** abil. Iga saladust räsitakse järjest kuni 15 korda. Räsi jagatakse 4-bitisteks numbriteks d (0…15). Numbri d allkirjastamiseks avalikustatakse ahela d-s lüli. Kontrollija räsib seda veel 15 − d korda ja peab jõudma avaliku võtmeni. Kontrollsumma tagab, et ründaja ei saa numbreid suurendada. Üks saladus katab nüüd 4 bitti ühe asemel.
 
@@ -305,6 +311,8 @@ Hoiatus ilmub sageli vanemate võrguseadmete, Windowsi sisseehitatud SSH-serveri
 | Pikaajaline arhiiv, notariaalne allkiri | SLH-DSA | kõige konservatiivsem, suurus ei ole probleem |
 | Väga piiratud ribalaius (IoT – *Internet of Things*) | FN-DSA (kui FIPS 206 on valmis) | väikseimad standardiseeritud allkirjad |
 | Pikaajaline püsiv VPN-tunnel | ML-KEM + Classic McEliece või PSK | kaks erinevat matemaatikat |
+
+> 🖱️ **Proovi ise:** [võtmete, kapslite ja allkirjade suurused](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/32-postkvant.html#suurused). Võrdle klassikalisi ja postkvantalgoritme logaritmilisel ja lineaarsel skaalal.
 
 ### Näide: haigla krüptograafia ülevaatus
 

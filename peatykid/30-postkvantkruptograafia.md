@@ -54,6 +54,8 @@ Joonis: Shori algoritm murrab kõik tänapäeval levinud avaliku võtme algoritm
 | AES-256, ChaCha20 | sümmeetriline krüpteerimine | turvaline | muutust pole vaja |
 | SHA-256, SHA-3 | räsi | turvaline | muutust pole vaja |
 
+**Animatsioon:** [Klassikaline ja postkvantkrüptograafia: kus ja millal murdumine toimub](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/animatsioonid/kvant-vs-klassika.html) näitab, millise kvantarvuti võimekuse juures ECC ja RSA murduvad ning miks ML-KEM ja ML-DSA vastu peavad.
+
 ### 30.4 NIST-i standardid
 
 USA standardiinstituut NIST korraldas 2016–2024 avaliku konkursi, millest kasvasid välja esimesed postkvantstandardid. Need avaldati 13. augustil 2024.
