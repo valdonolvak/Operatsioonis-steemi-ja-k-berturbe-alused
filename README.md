@@ -66,6 +66,10 @@ Praktilised tööd VirtualBoxis. Iga labor sisaldab samm-sammulist juhendit, kä
 - [Sõnastik](peatykid/sonastik.md)
 - [Allikad ja lisalugemine](peatykid/allikad.md)
 
+## Õpetajale: kursuse planeerija
+
+[Kursuse planeerija](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/planeerija/) aitab koostada selle materjali põhjal kursuse: vali kontakttundide maht (nt 40, 60 või 80 ak tundi), küberturbe osakaal ja sihtrühm (noored või täiskasvanud) ning teemad. Planeerija arvutab, kui palju mahtu on veel vaba, kontrollib teemade eeldusi ja koostab paaristundide järjekorra koos materjalide linkidega. Plaani saab salvestada faili ja välja printida.
+
 ## Animatsioonid
 
 Animeeritud joonised asuvad kaustas [`animatsioonid/`](animatsioonid/). SVG-failid mängivad peatükkides automaatselt; juhtnuppudega lehtedel saab animatsiooni peatada, liikuda sammhaaval ja muuta kiirust.

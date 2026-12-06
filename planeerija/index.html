@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kursuse planeerija – operatsioonisüsteemide ja küberturbe alused</title>
+<style>
+:root{--bg:#fff;--card:#f6f5f1;--text:#1f1f1d;--muted:#6b6a65;--border:#d6d4cc;--accent:#185fa5;--accent-bg:#e6f1fb;
+--ok:#3b6d11;--ok-bg:#eaf3de;--bad:#a32d2d;--bad-bg:#fcebeb;--warn:#854f0b;--warn-bg:#faeeda;
+--os:#185fa5;--os-bg:#e6f1fb;--kt:#993c1d;--kt-bg:#faece7;--muu:#5f5e5a;--muu-bg:#ecebe6;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--card:#262624;--text:#ecebe6;--muted:#a3a29c;--border:#44443f;--accent:#85b7eb;--accent-bg:#0c447c;
+--ok:#c0dd97;--ok-bg:#27500a;--bad:#f7c1c1;--bad-bg:#791f1f;--warn:#fac775;--warn-bg:#633806;
+--os:#85b7eb;--os-bg:#0c447c;--kt:#f5c4b3;--kt-bg:#712b13;--muu:#d3d1c7;--muu-bg:#444441}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);max-width:1000px;margin:1.5rem auto;padding:0 1rem 4rem;line-height:1.55}
+h1{font-size:24px;font-weight:500;margin:.5rem 0 .25rem}
+h2{font-size:19px;font-weight:500;margin:2rem 0 .5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+h3{font-size:15px;font-weight:600;margin:1.25rem 0 .5rem}
+a{color:var(--accent)}
+.lead{color:var(--muted);margin:.25rem 0 1rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;margin:.5rem 0 1rem}
+.steps span{padding:3px 10px;border-radius:999px;background:var(--card);color:var(--muted)}
+.steps span.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{background:var(--card);border-radius:12px;padding:.9rem 1rem}
+.box label.t{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+select,input[type=number]{height:36px;padding:0 8px;font:inherit;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+input[type=range]{width:100%}
+.seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;padding:7px 8px}
+.seg button.on{background:var(--accent-bg);color:var(--accent);font-weight:600}
+button{font:inherit;font-size:13px;padding:6px 11px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+button:hover{background:var(--card)}
+button.main{background:var(--accent);color:#fff;border-color:transparent}
+button.main:hover{opacity:.9}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:.75rem 0}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--border)}
+.meter{display:grid;grid-template-columns:150px 1fr 120px;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+.bar{height:14px;border-radius:7px;background:var(--card);overflow:hidden;display:flex;position:relative}
+.bar i{display:block;height:100%}
+.bar .os{background:var(--os)}.bar .kt{background:var(--kt)}.bar .muu{background:var(--muu)}
+.bar .tgt{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text)}
+.status{font-size:14px;border-radius:8px;padding:.5rem .8rem;margin-top:6px}
+.status.ok{background:var(--ok-bg);color:var(--ok)}.status.warn{background:var(--warn-bg);color:var(--warn)}.status.full{background:var(--accent-bg);color:var(--accent)}
+.grp{margin-top:1rem}
+.topic{display:grid;grid-template-columns:28px 1fr auto;gap:8px 10px;border:1px solid var(--border);border-radius:10px;padding:.65rem .8rem;margin:6px 0;background:var(--bg)}
+.topic.sel{border-color:var(--accent);background:var(--accent-bg)}
+.topic.cant{opacity:.5}
+.topic input[type=checkbox]{width:18px;height:18px;margin-top:3px}
+.topic .ttl{font-weight:600}
+.topic .nr{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag.OS{background:var(--os-bg);color:var(--os)}.tag.KT{background:var(--kt-bg);color:var(--kt)}.tag.MUU{background:var(--muu-bg);color:var(--muu)}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.res{font-size:12px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.note{font-size:12.5px;margin-top:4px}
+.note.w{color:var(--warn)}.note.b{color:var(--bad)}
+.note button{font-size:12px;padding:1px 7px;margin-left:4px}
+.hrs{text-align:right;white-space:nowrap}
+.hrs input{width:58px;height:30px;text-align:right}
+.hrs small{display:block;color:var(--muted);font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+td.num{font-family:var(--mono);white-space:nowrap}
+.empty{color:var(--muted);font-style:italic}
+.hidden{display:none}
+@media print{
+  body{max-width:none;margin:0}
+  .noprint,.sticky,#teemad,.settings,.btns,.steps{display:none!important}
+  h2{border:0}
+}
+</style>
+</head>
+<body>
+<nav class="noprint"><a href="https://github.com/valdonolvak/Operatsioonis-steemi-ja-k-berturbe-alused#sisukord">← Sisukord</a></nav>
+<h1>Kursuse planeerija</h1>
+<p class="lead">Operatsioonisüsteemide ja küberturbe alused. Vali maht, küberturbe osakaal ja sihtrühm, seejärel teemad. Planeerija arvutab, kas maht on täis.</p>
+<div class="steps noprint"><span class="on">1. Maht ja teemad</span><span>2. Õpiväljundid ja tunnikavad</span><span>3. Õppeprotsessi jälgimine</span></div>
+
+<h2 style="border:0;margin-top:.5rem;padding-top:0">1. Seaded</h2>
+<div class="settings">
+  <div class="box">
+    <label class="t" for="maht">Kontakttundide maht (akadeemilised tunnid)</label>
+    <select id="maht"><option value="40">40 ak tundi</option><option value="60">60 ak tundi</option><option value="80">80 ak tundi</option><option value="muu">muu…</option></select>
+    <input type="number" id="mahtMuu" min="10" max="200" step="2" value="50" class="hidden" style="width:90px;margin-left:6px" aria-label="Muu maht">
+    <div class="sub" id="paarid"></div>
+  </div>
+  <div class="box">
+    <label class="t" for="kt">Küberturbe osakaal: <b id="ktv">30 %</b> (<span id="kth">12</span> ak tundi)</label>
+    <input type="range" id="kt" min="0" max="100" step="5" value="30">
+    <div class="sub">Ülejäänud maht on operatsioonisüsteemide teemadele.</div>
+  </div>
+  <div class="box">
+    <label class="t">Sihtrühm</label>
+    <div class="seg" id="siht"><button data-v="n" class="on">Noored</button><button data-v="t">Täiskasvanud</button></div>
+    <div class="sub" id="sihtinfo"></div>
+  </div>
+</div>
+<div class="btns noprint">
+  <button class="main" id="soovita">Soovita teemad selle mahu jaoks</button>
+  <button id="tyhjenda">Tühjenda valik</button>
+  <button id="salvesta">Salvesta faili (.json)</button>
+  <button id="avaBtn">Ava fail…</button><input type="file" id="avaFail" accept=".json,application/json" class="hidden">
+  <button id="prindi">Prindi kokkuvõte</button>
+</div>
+
+<div class="sticky noprint" id="mootur">
+  <div class="meter"><span>Kokku</span><div class="bar" id="barKokku"></div><b id="txtKokku"></b></div>
+  <div class="meter"><span>Operatsioonisüsteemid</span><div class="bar" id="barOS"></div><span id="txtOS"></span></div>
+  <div class="meter"><span>Küberturve</span><div class="bar" id="barKT"></div><span id="txtKT"></span></div>
+  <div class="status" id="status"></div>
+</div>
+
+<section id="teemad">
+  <h2>2. Teemad</h2>
+  <p class="sub" style="font-size:14px">Märgi teemad, mida kursusel läbid. Tunnid sõltuvad sihtrühmast. Teema tundide arvu saad muuta, kuid samm on 2 tundi (üks paaristund). Hallid teemad praegusesse vabasse mahtu ei mahu.</p>
+  <div id="grpMUU" class="grp"></div>
+  <h3>Operatsioonisüsteemid</h3><div id="grpOS" class="grp"></div>
+  <h3>Küberturve</h3><div id="grpKT" class="grp"></div>
+</section>
+
+<section id="kokkuvote">
+  <h2>3. Kokkuvõte: paaristundide järjekord</h2>
+  <p class="sub" id="kvInfo" style="font-size:14px"></p>
+  <table><thead><tr><th>Paaristunnid</th><th>Teema</th><th>Osa</th><th>Tunnid</th><th>Materjalid</th></tr></thead><tbody id="kvTabel"></tbody></table>
+  <p class="sub noprint" style="font-size:13px;margin-top:1rem">Järgmises etapis koostatakse selle valiku põhjal õpiväljundid ja iga paaristunni tunnikava. Valik salvestub automaatselt selle brauserisse; teise arvutisse viimiseks kasuta nuppu „Salvesta faili“.</p>
+</section>
+
+<script src="teemad.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const T=window.TEEMAD, BYID=Object.fromEntries(T.map(t=>[t.id,t]));
+const KEY='os-kyberturve-planeerija-v1';
+const KATN={OS:'Operatsioonisüsteemid',KT:'Küberturve',MUU:'Kordamine ja hindamine'};
+let S={maht:40,kt:30,siht:'n',valitud:[],tunnid:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)); if(v&&Array.isArray(v.valitud)) S=Object.assign(S,v);}catch(e){}
+
+const h=t=>S.tunnid[t.id]!=null?S.tunnid[t.id]:t.tunnid[S.siht];
+const sel=id=>S.valitud.includes(id);
+const ktSiht=()=>Math.round(S.maht*S.kt/100/2)*2;
+const sum=f=>T.filter(t=>sel(t.id)&&f(t)).reduce((a,t)=>a+h(t),0);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function soovita(){
+  S.valitud=[]; S.tunnid={};
+  let vaba=S.maht;
+  const lisa=t=>{S.valitud.push(t.id); vaba-=h(t);};
+  const sobib=(t,piir)=>h(t)<=piir && !sel(t.id) && !(t.alternatiiv&&sel(t.alternatiiv)) && t.eeldab.every(e=>sel(e)||BYID[e].kat!==t.kat);
+  if(S.maht>=20 && h(BYID.KH)<=vaba) lisa(BYID.KH);
+  const jarj=k=>T.filter(t=>t.kat===k).sort((a,b)=>a.prio-b.prio);
+  let ktVaba=Math.min(ktSiht(),vaba);
+  for(const t of jarj('KT')) if(sobib(t,ktVaba)){lisa(t); ktVaba-=h(t);}
+  for(const t of jarj('OS')) if(sobib(t,vaba)) lisa(t);
+  for(const t of jarj('KT')) if(sobib(t,vaba)) lisa(t);   // kui OS-i teemasid ei jätku
+}
+
+function render(){
+  // seaded
+  const std=['40','60','80'].includes(String(S.maht));
+  $('maht').value=std?String(S.maht):'muu'; $('mahtMuu').classList.toggle('hidden',std); if(!std) $('mahtMuu').value=S.maht;
+  $('paarid').textContent=`= ${S.maht/2} paaristundi (${S.maht/2} tunnikava)`;
+  $('kt').value=S.kt; $('ktv').textContent=S.kt+' %'; $('kth').textContent=ktSiht();
+  document.querySelectorAll('#siht button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.siht));
+  $('sihtinfo').textContent=S.siht==='n'?'Rohkem aega harjutamisele ja kinnistamisele; mõni keerukam teema on pikem.':'Kiirem tempo, rohkem seost tööeluga; teemad on lühemad.';
+  // arvud
+  const os=sum(t=>t.kat==='OS'), kt=sum(t=>t.kat==='KT'), muu=sum(t=>t.kat==='MUU'), kokku=os+kt+muu, vaba=S.maht-kokku;
+  const pct=x=>Math.max(0,Math.min(100,x/S.maht*100));
+  $('barKokku').innerHTML=`<i class="muu" style="width:${pct(muu)}%"></i><i class="os" style="width:${pct(os)}%"></i><i class="kt" style="width:${pct(kt)}%"></i>`;
+  $('txtKokku').textContent=`${kokku} / ${S.maht} h`;
+  const osSiht=S.maht-ktSiht()-muu;
+  $('barOS').innerHTML=`<i class="os" style="width:${Math.min(100,os/Math.max(osSiht,1)*100)}%"></i>`;
+  $('txtOS').textContent=`${os} / ${Math.max(osSiht,0)} h`;
+  $('barKT').innerHTML=`<i class="kt" style="width:${Math.min(100,kt/Math.max(ktSiht(),1)*100)}%"></i>`;
+  $('txtKT').textContent=`${kt} / ${ktSiht()} h`;
+  const minVaba=Math.min(...T.filter(t=>!sel(t.id)).map(h));
+  const st=$('status');
+  if(vaba<0){st.className='status warn';st.textContent=`Maht on ületatud ${-vaba} tunni võrra. Eemalda teemasid või vähenda mõne teema tunde.`;}
+  else if(vaba===0){st.className='status full';st.textContent='Maht on täis. Kõik '+S.maht+' tundi on jaotatud.'+(kt!==ktSiht()?` Küberturbe tunde on ${kt}, eesmärk oli ${ktSiht()}.`:'');}
+  else if(vaba<minVaba){st.className='status warn';st.textContent=`Vaba on ${vaba} h, kuid ükski valimata teema sellesse ei mahu. Suurenda mõne valitud teema tunde või vali lühem teema.`;}
+  else{st.className='status ok';st.textContent=`Vaba on veel ${vaba} h – saad valida teemasid.`+(kt<ktSiht()?` Küberturbele on eesmärgist puudu ${ktSiht()-kt} h.`:kt>ktSiht()?` Küberturvet on eesmärgist ${kt-ktSiht()} h rohkem.`:'');}
+  // teemad
+  for(const k of ['MUU','OS','KT']){
+    const box=$('grp'+k); box.innerHTML='';
+    for(const t of T.filter(x=>x.kat===k).sort((a,b)=>a.jrk-b.jrk)){
+      const on=sel(t.id), mahub=on||h(t)<=vaba;
+      const d=document.createElement('div'); d.className='topic'+(on?' sel':'')+(mahub?'':' cant');
+      const puudu=t.eeldab.filter(e=>!sel(e));
+      const soltub=T.filter(x=>sel(x.id)&&x.eeldab.includes(t.id));
+      let notes='';
+      if(on&&puudu.length) notes+=`<div class="note w">Eeldab teemat: ${puudu.map(e=>`${BYID[e].nr} ${BYID[e].pealkiri} <button data-add="${e}">lisa</button>`).join('; ')}</div>`;
+      if(!on&&soltub.length) notes+=`<div class="note b">Valitud teema(d) ${soltub.map(x=>x.nr).join(', ')} eeldavad seda teemat.</div>`;
+      if(t.alternatiiv&&sel(t.alternatiiv)&&!on) notes+=`<div class="note w">Sarnane teema: ${BYID[t.alternatiiv].pealkiri} on juba valitud.</div>`;
+      if(!mahub) notes+=`<div class="note">Ei mahu: vaja ${h(t)} h, vaba ${Math.max(vaba,0)} h.</div>`;
+      const res=t.materjal.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+      d.innerHTML=`<input type="checkbox" ${on?'checked':''} ${mahub?'':'disabled'} aria-label="${t.pealkiri}">
+        <div><span class="nr">${t.nr}</span><span class="ttl">${t.pealkiri}</span><span class="tag ${t.kat}">${t.kat==='KT'?'küberturve':t.kat==='OS'?'OS':'muu'}</span>
+        <div class="sub">${t.alateemad.join(' · ')}</div>${res?`<div class="res">${res}</div>`:''}${notes}</div>
+        <div class="hrs"><input type="number" min="2" max="40" step="2" value="${h(t)}" aria-label="Tunnid"><small>ak tundi</small></div>`;
+      d.querySelector('input[type=checkbox]').onchange=e=>{ if(e.target.checked) S.valitud.push(t.id); else S.valitud=S.valitud.filter(x=>x!==t.id); upd(); };
+      d.querySelector('.hrs input').onchange=e=>{ let v=Math.max(2,Math.round((+e.target.value||2)/2)*2); if(v===t.tunnid[S.siht]) delete S.tunnid[t.id]; else S.tunnid[t.id]=v; upd(); };
+      d.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{ if(!sel(b.dataset.add)) S.valitud.push(b.dataset.add); upd(); });
+      box.appendChild(d);
+    }
+  }
+  // kokkuvõte
+  const valik=T.filter(t=>sel(t.id)).sort((a,b)=>a.jrk-b.jrk);
+  let p=1, rows='';
+  for(const t of valik){
+    const n=h(t)/2, pr=n===1?`P${p}`:`P${p}–P${p+n-1}`; p+=n;
+    rows+=`<tr><td class="num">${pr}</td><td><b>${t.nr!=='–'?t.nr+' ':''}${t.pealkiri}</b><div class="sub">${t.alateemad.slice(0,5).join(' · ')}${t.alateemad.length>5?' …':''}</div></td><td><span class="tag ${t.kat}" style="margin:0">${t.kat==='KT'?'küberturve':t.kat==='OS'?'OS':'muu'}</span></td><td class="num">${h(t)}</td><td>${t.materjal.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</td></tr>`;
+  }
+  $('kvTabel').innerHTML=rows||'<tr><td colspan="5" class="empty">Ühtegi teemat pole veel valitud.</td></tr>';
+  $('kvInfo').textContent=`Maht ${S.maht} ak tundi · sihtrühm: ${S.siht==='n'?'noored':'täiskasvanud'} · küberturve ${kt} h (${S.maht?Math.round(kt/S.maht*100):0} %) · operatsioonisüsteemid ${os} h · ${kokku/2} paaristundi planeeritud, ${Math.max(vaba,0)/2|0} vaba.`;
+}
+function upd(){save();render();}
+
+$('maht').onchange=e=>{ if(e.target.value==='muu'){S.maht=+$('mahtMuu').value||50;} else S.maht=+e.target.value; upd(); };
+$('mahtMuu').onchange=e=>{ let v=Math.max(10,Math.min(200,Math.round((+e.target.value||50)/2)*2)); S.maht=v; upd(); };
+$('kt').oninput=e=>{ S.kt=+e.target.value; upd(); };
+document.querySelectorAll('#siht button').forEach(b=>b.onclick=()=>{ S.siht=b.dataset.v; S.tunnid={}; upd(); });
+$('soovita').onclick=()=>{ if(S.valitud.length&&!confirmReplace()) return; soovita(); upd(); };
+function confirmReplace(){ return window.confirm('Soovitus asendab praeguse valiku. Jätkan?'); }
+$('tyhjenda').onclick=()=>{ S.valitud=[]; S.tunnid={}; upd(); };
+$('salvesta').onclick=()=>{
+  const data=Object.assign({versioon:1,kursus:'Operatsioonisüsteemide ja küberturbe alused',salvestatud:new Date().toISOString()},S);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download=`kursuse-plaan-${S.maht}h-${S.siht==='n'?'noored':'taiskasvanud'}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('avaBtn').onclick=()=>$('avaFail').click();
+$('avaFail').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ const v=JSON.parse(await f.text()); if(!Array.isArray(v.valitud)) throw 0;
+    S={maht:+v.maht||40,kt:+v.kt||0,siht:v.siht==='t'?'t':'n',valitud:v.valitud.filter(id=>BYID[id]),tunnid:v.tunnid||{}}; upd();
+  }catch(err){ alert('Faili ei õnnestunud lugeda. Vali planeerijaga salvestatud .json-fail.'); }
+  e.target.value='';
+};
+$('prindi').onclick=()=>window.print();
+if(!S.valitud.length) soovita();
+render();
+</script>
+</body>
+</html>
