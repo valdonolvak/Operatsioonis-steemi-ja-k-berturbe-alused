@@ -7,7 +7,7 @@ Peatükid 24–31 moodustavad III osa **„Küberturbe alused“**. Peatükk 24 
 **Pärast peatüki läbimist õppija:**
 
 - selgitab konfidentsiaalsuse, tervikluse ja käideldavuse tähendust ning toob iga kohta ründe ja kaitse näite;
-- eristab mõisteid vara, oht, nõrkus, ekspluit, risk ja meede ning hindab lihtsat riski;
+- eristab mõisteid vara, oht, nõrkus, eksploit, risk ja meede ning hindab lihtsat riski;
 - kirjeldab levinumaid ründevektoreid, nende tunnuseid ja kaitset;
 - kirjeldab rünnet Cyber Kill Chaini etappide ja MITRE ATT&CK (*Adversarial Tactics, Techniques, and Common Knowledge*) taktikate abil;
 - selgitab MITM-i (*Man-in-the-Middle*), SQL-süsti (SQL – *Structured Query Language*), XSS-i (*Cross-Site Scripting*) ja DDoS-i (*Distributed Denial of Service*) toimimist ning tõrjet.
