@@ -120,6 +120,39 @@ $stmt->execute([$_GET['nimi']]);</div>
 
 
 <hr style="border:0;border-top:2px solid var(--border,#d6d4cc);margin:3.5rem 0 0">
+<h2 id="naited">3. Päriselu näited</h2>
+<div class="intro"><p>Need ei ole teoreetilised ohud — samad vead on põhjustanud suuri päris lekkeid. Iga näite juures on, <strong>mis juhtus</strong>, <strong>mis oli tulemus</strong> ja <strong>milline oli ründeahel</strong>.</p></div>
+
+<h3 style="font-size:16px;font-weight:600;margin:1.2rem 0 .3rem">SQL-süst</h3>
+<div class="panel">
+  <p style="font-weight:600;margin:.1rem 0 .5rem">TalkTalk (2015, Suurbritannia)</p>
+  <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> automaatne skanner leidis vana veebilehe SQL-süsti nõrkuse ja luges andmebaasi välja.</p>
+  <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ~157 000 kliendi andmed, sh ~15 600 pangakontot. Andmekaitseamet määras tollal rekordtrahvi £400 000; kogukahju kümneid miljoneid.</p>
+  <p class="mono src" style="margin:.4rem 0 0">Ründeahel: skaneerimine → SQL-süst pärand-lehel → andmebaasi väljavõte → andmete avaldamine.</p>
+</div>
+<div class="panel">
+  <p style="font-weight:600;margin:.1rem 0 .5rem">Heartland Payment Systems (2008, USA)</p>
+  <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> SQL-süst veebivormil oli esmane sissepääs maksete töötlemise võrku.</p>
+  <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ~130 miljonit kaardinumbrit — üks suurimaid maksekaardilekkeid. Ründaja Albert Gonzalez mõisteti 20 aastaks vangi.</p>
+  <p class="mono src" style="margin:.4rem 0 0">Ründeahel: SQL-süst → jalgealune serveris → liikumine võrgus → pealtkuulaja maksevõrgus → kaardiandmete väljavedu.</p>
+</div>
+
+<h3 style="font-size:16px;font-weight:600;margin:1.2rem 0 .3rem">XSS</h3>
+<div class="panel">
+  <p style="font-weight:600;margin:.1rem 0 .5rem">Samy uss (MySpace, 2005)</p>
+  <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> profiili salvestatud XSS: skript lisas end iga vaataja profiilile ja saatis autorile sõbrakutse.</p>
+  <p style="margin:.2rem 0"><span class="src">Tulemus:</span> üle 1 miljoni profiili ~20 tunniga — tol ajal kiireim levinud uss; MySpace tuli ajutiselt maha võtta. Autor Samy Kamkar sai tingimisi karistuse.</p>
+  <p class="mono src" style="margin:.4rem 0 0">Ründeahel: salvestatud XSS profiilis → skript käivitub vaataja brauseris → kopeerib end vaataja profiilile → viiruslik levik.</p>
+</div>
+<div class="panel">
+  <p style="font-weight:600;margin:.1rem 0 .5rem">British Airways (2018, Magecart)</p>
+  <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> lehele süstitud pahatahtlik JavaScript „nühkis“ maksevormi andmed ja saatis need ründaja serverisse — sama mehhanism mis XSS.</p>
+  <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ~380 000 kliendi kaardiandmed. Andmekaitseamet määras trahvi £20 miljonit.</p>
+  <p class="mono src" style="margin:.4rem 0 0">Ründeahel: pahatahtlik JS lehel → töötab ostja brauseris → loeb sisestatud kaardiandmed → saadab ründaja domeenile.</p>
+</div>
+
+<p class="why" style="margin-top:1rem">🎬 Vaata sama rünnet liikuvana: <a href="24-animatsioon.html">rünne samm-sammult</a> (sisend → server → andmebaas / ohver → ründaja server).</p>
+
 <div class="teadmiste-kontroll" id="teadmiste-kontroll" style="margin:1.5rem 0 1rem"><h2 style="margin-top:0">Pane oma teadmised proovile</h2><p>Kui oled lehe ülesanded läbi teinud, kontrolli peatüki teadmisi testiga: <a href="24-test.html" target="_blank" rel="noopener" onclick="window.open(this.href,'_blank','popup=yes,width=1100,height=850');return false">peatüki 24 test</a>. Test avaneb eraldi aknas.</p></div>
 <script>
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
