@@ -129,12 +129,14 @@ $stmt->execute([$_GET['nimi']]);</div>
   <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> automaatne skanner leidis vana veebilehe SQL-süsti nõrkuse ja luges andmebaasi välja.</p>
   <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ~157 000 kliendi andmed, sh ~15 600 pangakontot. Andmekaitseamet määras tollal rekordtrahvi £400 000; kogukahju kümneid miljoneid.</p>
   <p class="mono src" style="margin:.4rem 0 0">Ründeahel: skaneerimine → SQL-süst pärand-lehel → andmebaasi väljavõte → andmete avaldamine.</p>
+  <p style="margin:.4rem 0 0"><span class="src">Allikas:</span> <a href="https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded" target="_blank" rel="noopener">ICO uurimise ülevaade</a></p>
 </div>
 <div class="panel">
   <p style="font-weight:600;margin:.1rem 0 .5rem">Heartland Payment Systems (2008, USA)</p>
   <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> SQL-süst veebivormil oli esmane sissepääs maksete töötlemise võrku.</p>
   <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ~130 miljonit kaardinumbrit — üks suurimaid maksekaardilekkeid. Ründaja Albert Gonzalez mõisteti 20 aastaks vangi.</p>
   <p class="mono src" style="margin:.4rem 0 0">Ründeahel: SQL-süst → jalgealune serveris → liikumine võrgus → pealtkuulaja maksevõrgus → kaardiandmete väljavedu.</p>
+  <p style="margin:.4rem 0 0"><span class="src">Allikas:</span> <a href="https://www.justice.gov/opa/pr/alleged-international-hacker-indicted-massive-attack-us-retail-and-banking-networks" target="_blank" rel="noopener">USA justiitsministeeriumi pressiteade</a></p>
 </div>
 
 <h3 style="font-size:16px;font-weight:600;margin:1.2rem 0 .3rem">XSS</h3>
@@ -143,12 +145,14 @@ $stmt->execute([$_GET['nimi']]);</div>
   <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> profiili salvestatud XSS: skript lisas end iga vaataja profiilile ja saatis autorile sõbrakutse.</p>
   <p style="margin:.2rem 0"><span class="src">Tulemus:</span> üle 1 miljoni profiili ~20 tunniga — tol ajal kiireim levinud uss; MySpace tuli ajutiselt maha võtta. Autor Samy Kamkar sai tingimisi karistuse.</p>
   <p class="mono src" style="margin:.4rem 0 0">Ründeahel: salvestatud XSS profiilis → skript käivitub vaataja brauseris → kopeerib end vaataja profiilile → viiruslik levik.</p>
+  <p style="margin:.4rem 0 0"><span class="src">Allikas:</span> <a href="https://en.wikipedia.org/wiki/Samy_(computer_worm)" target="_blank" rel="noopener">Wikipedia: Samy (computer worm)</a></p>
 </div>
 <div class="panel">
   <p style="font-weight:600;margin:.1rem 0 .5rem">British Airways (2018, Magecart)</p>
   <p style="margin:.2rem 0"><span class="src">Mis juhtus:</span> lehele süstitud pahatahtlik JavaScript „nühkis“ maksevormi andmed ja saatis need ründaja serverisse — sama mehhanism mis XSS.</p>
-  <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ~380 000 kliendi kaardiandmed. Andmekaitseamet määras trahvi £20 miljonit.</p>
+  <p style="margin:.2rem 0"><span class="src">Tulemus:</span> ICO hinnangul kuni ~429 000 inimese andmed (sh maksekaardiandmed). Andmekaitseamet määras trahvi £20 miljonit.</p>
   <p class="mono src" style="margin:.4rem 0 0">Ründeahel: pahatahtlik JS lehel → töötab ostja brauseris → loeb sisestatud kaardiandmed → saadab ründaja domeenile.</p>
+  <p style="margin:.4rem 0 0"><span class="src">Allikas:</span> <a href="https://ico.org.uk/media2/migrated/2618421/ba-penalty-20201016.pdf" target="_blank" rel="noopener">ICO trahviteade (PDF)</a></p>
 </div>
 
 <p class="why" style="margin-top:1rem">🎬 Vaata sama rünnet liikuvana: <a href="24-animatsioon.html">rünne samm-sammult</a> (sisend → server → andmebaas / ohver → ründaja server).</p>
