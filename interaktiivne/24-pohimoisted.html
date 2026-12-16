@@ -196,9 +196,9 @@ makeChooser($('#cia-app'),{
   const m=$('#risk-app');
   const band=v=> v<=2?['madal','ok']: v<=4?['keskmine','warn']:['kõrge','bad'];
   const presets=[
-    {t:3,i:3,txt:'Avalik ekspluit + isikuandmed internetis'},
+    {t:3,i:3,txt:'Avalik exploit + isikuandmed internetis'},
     {t:1,i:3,txt:'Pärast paikamist, ligipääs ainult MFA-ga'},
-    {t:3,i:1,txt:'Avalik ekspluit, kuid andmed avalikud/väärtuseta'},
+    {t:3,i:1,txt:'Avalik exploit, kuid andmed avalikud/väärtuseta'},
     {t:2,i:2,txt:'Keskmine kõigis'}
   ];
   const selT=el('select'),selI=el('select');
@@ -216,7 +216,7 @@ makeChooser($('#cia-app'),{
     out.innerHTML=`<span class="big">${t} × ${i} = ${r}</span> &nbsp; <span class="pill">risk: <b style="color:var(--${cls})">${name}</b></span>`;
     out.querySelector('.pill').style.borderColor=`var(--${cls})`;
     let msg='';
-    if(t===3&&i===3) msg='See on õppeinfosüsteemi algseis: avalik ekspluit (tõenäosus 3) ja isikuandmed (mõju 3) → <b>kõrge risk 9</b>.';
+    if(t===3&&i===3) msg='See on õppeinfosüsteemi algseis: avalik exploit (tõenäosus 3) ja isikuandmed (mõju 3) → <b>kõrge risk 9</b>.';
     else if(t===1&&i===3) msg='Paikamine ja MFA langetasid <b>tõenäosuse</b> 1-ni → risk 3 (keskmine). Pane tähele: <b>mõju ei muutunud</b> — andmed on ikka samad. Mõju vähendaks andmete minimeerimine ja krüpteerimine.';
     else msg='Meede vähendab kas tõenäosust (paikamine, MFA, VPN) või mõju (vähem andmeid, krüpteerimine, varukoopia). Vaata, kumba sinu valik liigutab.';
     why.innerHTML='<b>Miks:</b> '+msg;
