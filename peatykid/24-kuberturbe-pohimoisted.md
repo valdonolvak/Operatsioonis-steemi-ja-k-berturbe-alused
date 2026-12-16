@@ -34,6 +34,8 @@ Kaitse planeerimisel tuleb teada, kes võiks rünnata ja miks. Eri ründajatel o
 
 Joonis: infoturbe kolm põhiomadust (CIA – *Confidentiality, Integrity, Availability*) ja riski tekkimine. Iga rünne kahjustab vähemalt ühte omadust. Risk tekib alles siis, kui oht leiab nõrkuse, mille kaudu vara kahjustada.
 
+> 🖱️ **Proovi ise:** [klassifitseeri rünne CIA järgi](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-pohimoisted.html#cia). Loe olukord ja vali, milline omadus sai pihta.
+
 #### Konfidentsiaalsus (confidentiality)
 
 Teavet näevad ainult need, kellel on selleks õigus. Konfidentsiaalsus on rikutud, kui õpilane näeb teiste õpilaste hindeid, kui lekib kliendiandmebaas või kui keegi kuulab krüpteerimata WiFi-võrgus paroole pealt.
@@ -79,6 +81,8 @@ Neid mõisteid aetakse sageli segi. Vaatame neid ühe näite abil: **kooli õppe
 
 **Riski lihtne hindamine.** Hinda tõenäosust ja mõju skaalal 1–3 (madal, keskmine, kõrge) ja korruta. Tulemus 1–2 on madal risk, 3–4 keskmine ja 6–9 kõrge. Õppeinfosüsteemi näites: tõenäosus 3 (avalik ekspluit) × mõju 3 (isikuandmed) = 9, ehk kõrge risk. Kui süsteem paigatakse ja sinna pääseb ainult MFA-ga, langeb tõenäosus 1-ni ja risk on 3 – keskmine. Mõju ei muutunud, sest andmed on endiselt samad. Mõju vähendaksid näiteks andmete minimeerimine ja krüpteerimine. Riskihaldusest räägib täpsemalt peatükk 31.
 
+> 🖱️ **Proovi ise:** [riskikalkulaator](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-pohimoisted.html#risk). Keera tõenäosust ja mõju ning vaata, kuidas meede riski liigutab.
+
 #### Nõrkuse elukaar, CVE ja CVSS
 
 ![nõrkuse elukaar · nullpäev ja paikamata aken](../pildid/24-b.png)
@@ -105,9 +109,13 @@ Joonis: nõrkuse elukaar. **Nullpäevane nõrkus** (zero-day) on nõrkus, mida r
 
 Ründepinda tuleb vaadata ka väljastpoolt. Teenused nagu Shodan ja Censys skaneerivad pidevalt kogu internetti ja näitavad, millised seadmed ja versioonid on nähtavad. Sama infot kasutavad ründajad. Iga suletud port, eemaldatud teenus ja kustutatud vana konto on üks võimalus vähem.
 
+> 🖱️ **Proovi ise:** [vähenda ründepinda](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-pohimoisted.html#rundepind). Lülita välja mittevajalik ja vaata, kuidas ründepind kahaneb.
+
 ### 24.5 Ründevektorid
 
 **Ründevektor** on tee, mida mööda ründaja esimest korda süsteemi jõuab. Järgnevalt on kirjeldatud levinumad vektorid: kuidas need toimivad, kuidas neid ära tunda ja kuidas kaitsta.
+
+> 🖱️ **Proovi ise:** [tunne ründevektor ära](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-pohimoisted.html#vektorid). Loe vihje ja vali õige vektor.
 
 #### Õngitsus ja sotsiaalne manipuleerimine
 
@@ -194,6 +202,8 @@ Joonis: Lockheed Martini **Cyber Kill Chain** jagab sihitud ründe seitsmeks eta
 | 5. Paigaldamine (installation) | jätab endale püsiva ligipääsu | tagauks, ajastatud ülesanne, uus kasutaja | EDR, rakenduste lubamisloend, kasutaja ilma admini-õigusteta |
 | 6. Juhtimiskanal (command and control, C2) | loob ühenduse oma serveriga | HTTPS-ühendus (HTTPS – *Hypertext Transfer Protocol Secure*) tundmatule domeenile iga 5 minuti tagant | väljuva liikluse kontroll, DNS-filter (DNS – *Domain Name System*), anomaaliate tuvastus |
 | 7. Tegevus eesmärgi nimel (actions on objectives) | teeb seda, milleks tuli | andmete väljavedu, lunavara käivitamine | segmentimine, DLP, varukoopiad, intsidendile reageerimine |
+
+> 🖱️ **Proovi ise:** [pane Kill Chaini etapid järjekorda](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-pohimoisted.html#killchain). Klõpsa etappidel õiges järjekorras ja vaata õngitsus-lunavara näidet.
 
 Kill Chaini kriitika on, et see on loodud välise ründaja ja pahavara mudeliks. Siseohtu ja pilvekontode ülevõtmist (kus pahavara polegi) kirjeldab see halvasti. Seetõttu kasutatakse tänapäeval sageli detailsemat mudelit.
 
@@ -395,6 +405,8 @@ Kommentaar `<script>…` jõuab brauserisse kujul `&lt;script&gt;…`. Brauser n
 | Rakendused | turvaline kood, parameetritega päringud, sõltuvuste uuendamine |
 | Andmed | klassifitseerimine, krüpteerimine, võrgust eraldatud varukoopiad |
 | Jälgimine ja reageerimine | tsentraalsed logid, hoiatused, harjutatud intsidendiplaan (ptk 22) |
+
+> 🖱️ **Proovi ise:** [paiguta meede õigesse kaitsekihti](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-pohimoisted.html#kaitse).
 
 Tänapäeva lähenemine lisab sellele **eelduse, et rikkumine on juba toimunud** (assume breach) ja **nullusalduse** (zero trust): ühtki seadet ega kasutajat ei usaldata ainult seetõttu, et ta on sisevõrgus. Iga päring kontrollitakse identiteedi, seadme seisundi ja konteksti alusel. Iga kihi praktilised meetmed on lisamaterjalis "Küberhügieeni 12 põhimõtet".
 

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Küberturbe põhimõisted – proovi ise</title>
+<style>
+:root{--bg:#fff;--card:#f6f5f1;--text:#1f1f1d;--muted:#6b6a65;--border:#d6d4cc;--accent-bg:#e6f1fb;--accent:#0c447c;
+--data-bg:#e1f5ee;--data:#085041;--ok-bg:#e7f1d9;--ok:#3b6d11;--bad-bg:#fcebeb;--bad:#a32d2d;--warn-bg:#fbf0d8;--warn:#8a5a00;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--card:#262624;--text:#ecebe6;--muted:#a3a29c;--border:#44443f;
+--accent-bg:#0c447c;--accent:#b5d4f4;--data-bg:#085041;--data:#9fe1cb;--ok-bg:#2b3d16;--ok:#a7d173;--bad-bg:#50201f;--bad:#f09595;--warn-bg:#4a3a12;--warn:#e8c879}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.6}
+h1{font-size:25px;font-weight:600}
+h2{font-size:20px;font-weight:600;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+h3{font-size:16px;font-weight:600;margin:1.5rem 0 .4rem}
+nav{font-size:14px;line-height:2}
+nav a{color:var(--accent);margin-right:14px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+p{margin:.6rem 0}
+.intro p,.why{font-size:15px}
+.lead{color:var(--muted)}
+.lbl{font-size:13px;color:var(--muted);margin:0 0 6px}
+button{font-size:14px;padding:7px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit}
+button:hover{background:var(--card)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.sel{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+button.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+button.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+button:disabled{cursor:default;opacity:.85}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;margin:1rem 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.q{font-size:16px;font-weight:600;margin:.2rem 0 .7rem}
+.scenario{background:var(--accent-bg);color:var(--accent);border-radius:8px;padding:.6rem .8rem;font-size:15px;margin:.4rem 0 .8rem}
+.fb{font-size:14.5px;border-radius:8px;padding:.6rem .8rem;margin-top:.7rem}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.neutral{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.why{border-left:3px solid var(--accent);padding:.5rem .9rem;margin:.8rem 0;background:var(--card)}
+.why b{font-weight:600}
+.counter{font-size:13px;color:var(--muted)}
+select{height:38px;padding:0 8px;font-size:14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:inherit}
+.meter{height:22px;border-radius:11px;background:var(--border);overflow:hidden;margin:.5rem 0}
+.meter>div{height:100%;transition:width .25s,background .25s}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:.5rem .7rem;border:1px solid var(--border);border-radius:9px;margin:.35rem 0;background:var(--bg)}
+.toggle .t-txt{font-size:14.5px}
+.toggle .t-sub{font-size:12.5px;color:var(--muted)}
+.pill{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--card);color:var(--muted);border:1px solid var(--border)}
+.chain-slot{display:flex;align-items:center;gap:10px;margin:.3rem 0;font-size:14.5px}
+.chain-num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.chain-fill{flex:1;min-height:34px;border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;padding:0 10px;color:var(--muted)}
+.chain-fill.set{border-style:solid}
+.big{font-size:22px;font-weight:700}
+.scorebar{font-size:14px;color:var(--muted);margin-top:.5rem}
+.reveal{margin-top:1rem;font-size:14.5px}
+.reveal table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:.4rem}
+.reveal th,.reveal td{border:1px solid var(--border);padding:5px 8px;text-align:left;vertical-align:top}
+.reveal th{background:var(--card)}
+.hidden{display:none}
+footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+.key{font-size:13px;color:var(--muted);margin:.3rem 0 1rem}
+</style>
+</head>
+<body>
+
+<h1>Küberturbe põhimõisted – proovi ise</h1>
+<nav>
+  <a href="https://github.com/valdonolvak/Operatsioonis-steemi-ja-k-berturbe-alused/blob/main/peatykid/24-kuberturbe-pohimoisted.md">← Peatükk 24</a>
+  <a href="#cia">CIA</a>
+  <a href="#risk">Risk</a>
+  <a href="#rundepind">Ründepind</a>
+  <a href="#vektorid">Ründevektorid</a>
+  <a href="#killchain">Kill Chain</a>
+  <a href="#kaitse">Kaitse kihtidena</a>
+</nav>
+
+<div class="intro">
+<p class="lead">Sellel lehel saad peatüki 24 mõisted <b>ise läbi proovida</b> — ilma laborita, otse brauseris. Iga harjutuse juures on selgitus, <b>miks</b> vastus on selline. Vastamisel ei salvestata midagi; võid rahulikult eksida ja uuesti proovida.</p>
+</div>
+
+<!-- ================= CIA ================= -->
+<h2 id="cia">1. CIA kolmik — mis omadus sai pihta?</h2>
+<div class="intro">
+<p>Infoturbe kolm põhiomadust on <b>konfidentsiaalsus</b> (teavet näevad ainult õigustatud), <b>terviklus</b> (teave on õige ja muutmata) ja <b>käideldavus</b> (teave on kättesaadav, kui vaja). Iga rünne kahjustab vähemalt üht neist.</p>
+<p>Loe olukord ja vali, <b>milline omadus on esmajoones rikutud.</b></p>
+</div>
+<div class="key">K = konfidentsiaalsus · T = terviklus · K2 = käideldavus</div>
+<div class="panel" id="cia-app"></div>
+
+<!-- ================= RISK ================= -->
+<h2 id="risk">2. Riskikalkulaator — tõenäosus × mõju</h2>
+<div class="intro">
+<p>Risk ei ole sama mis nõrkus. <b>Risk = tõenäosus × mõju.</b> Hinda mõlemat skaalal 1–3 (madal, keskmine, kõrge) ja korruta. Tulemus <b>1–2 madal</b>, <b>3–4 keskmine</b>, <b>6–9 kõrge</b>.</p>
+<p>Proovi: võta õppeinfosüsteem internetis. Keera tõenäosus ja mõju ning vaata, kuidas meede neid liigutab.</p>
+</div>
+<div class="panel" id="risk-app"></div>
+
+<!-- ================= RÜNDEPIND ================= -->
+<h2 id="rundepind">3. Ründepind — tee see väiksemaks</h2>
+<div class="intro">
+<p><b>Ründepind</b> on kõigi kohtade summa, kust ründaja saab süsteemiga suhelda. Mida suurem, seda rohkem võimalikke nõrkusi. All on tüüpiline süsteem, kus kõik on lahti. <b>Lülita välja see, mida ei ole vaja</b> — ja vaata, kuidas ründepind kahaneb.</p>
+</div>
+<div class="panel" id="surface-app"></div>
+
+<!-- ================= VEKTORID ================= -->
+<h2 id="vektorid">4. Ründevektor — tunne ära</h2>
+<div class="intro">
+<p><b>Ründevektor</b> on tee, mida mööda ründaja esimest korda sisse pääseb. Loe vihje ja vali, millise vektoriga on tegu.</p>
+</div>
+<div class="panel" id="vector-app"></div>
+
+<!-- ================= KILL CHAIN ================= -->
+<h2 id="killchain">5. Cyber Kill Chain — pane etapid järjekorda</h2>
+<div class="intro">
+<p>Sihitud rünne on protsess. Lockheed Martini <b>Cyber Kill Chain</b> jagab selle seitsmeks etapiks. Klõpsa etappidel <b>õiges järjekorras</b> — luurest kuni tegevuseni eesmärgi nimel. Ründaja peab läbima kõik; kaitsjale piisab ühe katkestamisest.</p>
+</div>
+<div class="panel" id="chain-app"></div>
+
+<!-- ================= KAITSE ================= -->
+<h2 id="kaitse">6. Kaitse kihtidena — paiguta meede õigesse kihti</h2>
+<div class="intro">
+<p>Üks meede ei peata kõike, seetõttu ehitatakse kaitse <b>kihtidena</b> (defense in depth). Loe meede ja vali, millisesse kaitsekihti see kuulub.</p>
+</div>
+<div class="panel" id="layer-app"></div>
+
+<footer>
+Õppematerjal peatükile 24 „Küberturbe põhimõisted ja ründevektorid“.
+Rünnakuid tohib harjutada ainult oma masinas või isoleeritud laboris — võõraste süsteemide ründamine on seadusevastane.
+Tagasi: <a href="https://github.com/valdonolvak/Operatsioonis-steemi-ja-k-berturbe-alused/blob/main/peatykid/24-kuberturbe-pohimoisted.md">peatükk 24</a>.
+</footer>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- Üldine "vihje -> vali üks" mootor (CIA, vektorid, kaitse) ---------- */
+function makeChooser(mount, cfg){
+  // cfg: {items:[{scenario, answer, options?, why}], options (ühised), scenarioLabel}
+  const opts = cfg.options;
+  let order = shuffle(cfg.items.map((_,i)=>i));
+  let pos=0, score=0, answered=0;
+  const scEl=el('div','scenario'), qEl=el('div','q',cfg.prompt||'Vali õige vastus:');
+  const rowEl=el('div','row'), fbEl=el('div'), ctl=el('div','row'), cnt=el('div','counter');
+  const nextBtn=el('button',null,'Järgmine →'); nextBtn.disabled=true;
+  mount.append(qEl, scEl, rowEl, fbEl, ctl, cnt); ctl.append(nextBtn);
+  function render(){
+    const it=cfg.items[order[pos]];
+    scEl.textContent=it.scenario;
+    rowEl.innerHTML=''; fbEl.innerHTML=''; fbEl.className=''; nextBtn.disabled=true;
+    cnt.textContent=`Olukord ${pos+1}/${cfg.items.length} · õigeid ${score}/${answered}`;
+    opts.forEach(o=>{
+      const b=el('button',null,o.label);
+      b.onclick=()=>{
+        if(b.disabled) return;
+        answered++;
+        const correct=(o.key===it.answer);
+        if(correct) score++;
+        [...rowEl.children].forEach(x=>{x.disabled=true;});
+        rowEl.querySelectorAll('button').forEach(x=>{if(x.dataset.k===it.answer)x.classList.add('ok');});
+        if(!correct) b.classList.add('bad');
+        fbEl.className='fb '+(correct?'ok':'bad');
+        const ansLabel=opts.find(x=>x.key===it.answer).label;
+        fbEl.innerHTML=(correct?'✓ Õige. ':`✗ Õige vastus: <b>${ansLabel}</b>. `)+it.why;
+        nextBtn.disabled=false;
+        cnt.textContent=`Olukord ${pos+1}/${cfg.items.length} · õigeid ${score}/${answered}`;
+      };
+      b.dataset.k=o.key;
+      rowEl.append(b);
+    });
+  }
+  nextBtn.onclick=()=>{ pos=(pos+1)%cfg.items.length; if(pos===0) order=shuffle(order); render(); };
+  render();
+}
+
+/* ====== 1. CIA ====== */
+makeChooser($('#cia-app'),{
+  prompt:'Milline omadus on esmajoones rikutud?',
+  options:[{key:'C',label:'Konfidentsiaalsus'},{key:'I',label:'Terviklus'},{key:'A',label:'Käideldavus'}],
+  items:[
+    {scenario:'Õpilane näeb kooli süsteemis teiste õpilaste hindeid.',answer:'C',why:'Teavet näeb keegi, kellel pole selleks õigust — see on konfidentsiaalsuse rikkumine.'},
+    {scenario:'Ründaja muudab märkamatult pangaülekande summat.',answer:'I',why:'Andmeid on loata muudetud — rikutud on terviklust. (Vali valikküsimuses sama: b.)'},
+    {scenario:'DDoS-rünnak võtab veebipoe tundideks maha.',answer:'A',why:'Teenus ei ole kasutatav, kui seda vaja on — käideldavus sai pihta.'},
+    {scenario:'Krüpteerimata WiFi-s kuulatakse paroole pealt.',answer:'C',why:'Pealtkuulamine paljastab andmed kõrvalistele — konfidentsiaalsus.'},
+    {scenario:'Pahavara asendab süsteemifaili võltsitud versiooniga.',answer:'I',why:'Fail ei ole enam õige ega muutmata — terviklus.'},
+    {scenario:'Lunavara krüpteerib haigla failid ja need pole avatavad.',answer:'A',why:'Andmed on olemas, aga pole kasutatavad — esmajoones käideldavus. (Tänapäeva lunavara varastab enne ka andmeid, siis lisandub konfidentsiaalsus.)'},
+    {scenario:'Haldur kustutab logist oma jäljed pärast viga.',answer:'I',why:'Logi ei kajasta enam tegelikkust — terviklus (ja jälgitavus). Seepärast hoitakse auditlogisid nii, et haldur ise neid muuta ei saa.'},
+    {scenario:'Server jääb seisma, sest ketas sai täis.',answer:'A',why:'Ka halb seadistus ilma ründajata rikub käideldavust.'}
+  ]
+});
+
+/* ====== 2. RISK ====== */
+(function(){
+  const m=$('#risk-app');
+  const band=v=> v<=2?['madal','ok']: v<=4?['keskmine','warn']:['kõrge','bad'];
+  const presets=[
+    {t:3,i:3,txt:'Avalik ekspluit + isikuandmed internetis'},
+    {t:1,i:3,txt:'Pärast paikamist, ligipääs ainult MFA-ga'},
+    {t:3,i:1,txt:'Avalik ekspluit, kuid andmed avalikud/väärtuseta'},
+    {t:2,i:2,txt:'Keskmine kõigis'}
+  ];
+  const selT=el('select'),selI=el('select');
+  [1,2,3].forEach(n=>{selT.append(new Option(`${n} (${['','madal','keskmine','kõrge'][n]})`,n));selI.append(new Option(`${n} (${['','madal','keskmine','kõrge'][n]})`,n));});
+  const out=el('div'); out.style.margin='.8rem 0';
+  const why=el('div','why');
+  const pr=el('div','row');
+  presets.forEach(p=>{const b=el('button',null,p.txt);b.onclick=()=>{selT.value=p.t;selI.value=p.i;upd();};pr.append(b);});
+  const g=el('div','row'); g.style.alignItems='center';
+  g.append(labWrap('Tõenäosus',selT),labWrap('Mõju',selI));
+  function labWrap(t,s){const w=el('div');w.append(el('div','lbl',t),s);return w;}
+  m.append(pr,g,out,why);
+  function upd(){
+    const t=+selT.value,i=+selI.value,r=t*i,[name,cls]=band(r);
+    out.innerHTML=`<span class="big">${t} × ${i} = ${r}</span> &nbsp; <span class="pill">risk: <b style="color:var(--${cls})">${name}</b></span>`;
+    out.querySelector('.pill').style.borderColor=`var(--${cls})`;
+    let msg='';
+    if(t===3&&i===3) msg='See on õppeinfosüsteemi algseis: avalik ekspluit (tõenäosus 3) ja isikuandmed (mõju 3) → <b>kõrge risk 9</b>.';
+    else if(t===1&&i===3) msg='Paikamine ja MFA langetasid <b>tõenäosuse</b> 1-ni → risk 3 (keskmine). Pane tähele: <b>mõju ei muutunud</b> — andmed on ikka samad. Mõju vähendaks andmete minimeerimine ja krüpteerimine.';
+    else msg='Meede vähendab kas tõenäosust (paikamine, MFA, VPN) või mõju (vähem andmeid, krüpteerimine, varukoopia). Vaata, kumba sinu valik liigutab.';
+    why.innerHTML='<b>Miks:</b> '+msg;
+    selT.value=t;selI.value=i;
+  }
+  selT.onchange=upd;selI.onchange=upd; selT.value=3;selI.value=3; upd();
+})();
+
+/* ====== 3. RÜNDEPIND ====== */
+(function(){
+  const m=$('#surface-app');
+  const items=[
+    {t:'RDP otse internetis',s:'Kaugtöölaud avatud kogu maailmale',w:3,fix:'Haldus ainult VPN-i või haldusvõrgu kaudu.'},
+    {t:'Haldusliides internetis',s:'Ruuteri/serveri admin-leht avalik',w:3,fix:'Peida haldusliides internetist.'},
+    {t:'Vana PHP-versioon',s:'Paikamata tarkvara teadaoleva veaga',w:2,fix:'Uuenda; eemalda kasutamata tarkvara.'},
+    {t:'Lahkunute kontod aktiivsed',s:'Vanad kasutajakontod alles',w:2,fix:'Sulge lahkunute kontod, vaata õigused üle.'},
+    {t:'Tarnija püsiv kaugligipääs',s:'IT-partneril ligipääs alati avatud',w:2,fix:'Piira ja logi tarnija ligipääs; ava vaid vajadusel.'},
+    {t:'USB-pordid piiramata',s:'Igasugune USB-seade lubatud',w:1,fix:'USB-seadmete kontroll, BitLocker.'},
+    {t:'Kasutamata teenus tööle jäetud',s:'Testserver unustatud käima',w:1,fix:'Eemalda kasutamata teenused ja testkeskkonnad.'}
+  ];
+  const max=items.reduce((a,b)=>a+b.w,0);
+  const state=items.map(()=>true);
+  const meter=el('div','meter'); const bar=el('div'); meter.append(bar);
+  const verd=el('div'); verd.style.margin='.3rem 0 .6rem';
+  const list=el('div'); const why=el('div','why');
+  m.append(verd,meter,list,why);
+  items.forEach((it,idx)=>{
+    const row=el('div','toggle');
+    const left=el('div'); left.append(el('div','t-txt',it.t),el('div','t-sub',it.s));
+    const b=el('button',null,'');
+    b.onclick=()=>{state[idx]=!state[idx];upd();};
+    row.append(left,b); row.dataset.i=idx; list.append(row);
+  });
+  function upd(){
+    const cur=items.reduce((a,b,i)=>a+(state[i]?b.w:0),0);
+    const pct=Math.round(cur/max*100);
+    bar.style.width=pct+'%';
+    const cls=pct>66?'bad':pct>33?'warn':'ok';
+    bar.style.background=`var(--${cls})`;
+    const name=pct>66?'suur':pct>33?'keskmine':'väike';
+    verd.innerHTML=`Ründepind: <b style="color:var(--${cls})">${name}</b> <span class="counter">(${cur}/${max} punkti, ${items.filter((_,i)=>state[i]).length} ava lahti)</span>`;
+    [...list.children].forEach((row,i)=>{
+      const b=row.querySelector('button');
+      b.textContent=state[i]?'Lahti ✕':'Suletud ✓';
+      b.className=state[i]?'bad':'ok';
+    });
+    const open=items.filter((_,i)=>state[i]);
+    why.innerHTML= open.length===0
+      ? '<b>Hästi!</b> Iga suletud port, eemaldatud teenus ja kustutatud vana konto on üks võimalus vähem. Ründepinda vaadatakse ka väljastpoolt (Shodan, Censys skaneerivad kogu internetti).'
+      : '<b>Veel lahti:</b> '+open.map(o=>`${o.t} — <i>${o.fix}</i>`).join('<br>');
+  }
+  upd();
+})();
+
+/* ====== 4. VEKTORID ====== */
+makeChooser($('#vector-app'),{
+  prompt:'Milline ründevektor see on?',
+  options:[
+    {key:'ong',label:'Õngitsus'},
+    {key:'spray',label:'Paroolipihustamine'},
+    {key:'stuff',label:'Volituste täitmine'},
+    {key:'patch',label:'Paikamata teenus'},
+    {key:'conf',label:'Vale seadistus'},
+    {key:'supply',label:'Tarneahel'},
+    {key:'insider',label:'Siseoht'}
+  ],
+  items:[
+    {scenario:'E-kiri: „Teie konto suletakse 2 tunni pärast, kinnitage kohe parool.“ Link viib võltsitud sisselogimislehele.',answer:'ong',why:'Kiirustamine + usalduse ärakasutamine + võltsleht = õngitsus (phishing).'},
+    {scenario:'Sama levinud parooli „Talv2026!“ proovitakse järjest sadadel eri kontodel, igaühel üks kord.',answer:'spray',why:'Üks parool paljude kontode vastu on paroolipihustamine. Kontolukustus ei aita, sest iga kontoga tehakse vaid üks katse.'},
+    {scenario:'Teise teenuse lekkest pärit e-posti ja parooli paare proovitakse sinu teenuses, sest inimesed kasutavad paroole korduvalt.',answer:'stuff',why:'Lekkinud paaride proovimine mujal on volituste täitmine (credential stuffing). Kaitse: unikaalsed paroolid + MFA.'},
+    {scenario:'Internetis nähtava VPN-lüüsi tarkvaras on teadaolev nõrkus, mida automaatskanner otsib.',answer:'patch',why:'Paikamata servaseade (VPN, tulemüür) on klassikaline sissepääs. Kaitse: paika KEV-nõrkused päevade jooksul.'},
+    {scenario:'Andmebaas on jäetud internetti ilma paroolita; vaikeparool on muutmata.',answer:'conf',why:'Tarkvaraviga pole vaja — piisab valest seadistusest. Kaitse: turvaline algseadistus, konfiguratsiooni kontroll.'},
+    {scenario:'Ründaja lisab tarkvaratootja uuendusse tagaukse, mille paigaldavad tuhanded kliendid (nt SolarWinds).',answer:'supply',why:'Rünnatakse sihtmärgi tarnijat, mitte teda ennast — tarneahela rünne.'},
+    {scenario:'Lahkuv töötaja kopeerib enne lahkumist kliendiandmebaasi endale.',answer:'insider',why:'Oht tuleb seestpoolt — siseoht (võib olla tahtlik või tahtmatu).'}
+  ]
+});
+
+/* ====== 5. KILL CHAIN ====== */
+(function(){
+  const m=$('#chain-app');
+  const steps=[
+    {n:'Luure',ex:'Otsib LinkedInist raamatupidaja nime, Shodanist VPN-i versiooni.',def:'Vähem avalikku tehnilist infot; oma ründepinna kontroll.'},
+    {n:'Relvastamine',ex:'Valmistab makroga Wordi-faili või võltssisselogimislehe.',def:'Ohuteave, tootja turvateated.'},
+    {n:'Kohaletoimetamine',ex:'Saadab õngitsuskirja või nakatunud USB.',def:'E-posti filter, teadlikkus, tulemüür.'},
+    {n:'Ärakasutamine',ex:'Kasutaja lubab makrod; VPN-seadme viga.',def:'Paikamine, makrode blokeerimine, MFA.'},
+    {n:'Paigaldamine',ex:'Jätab tagaukse, ajastatud ülesande, uue kasutaja.',def:'EDR, rakenduste lubamisloend, kasutaja ilma admini-õigusteta.'},
+    {n:'Juhtimiskanal (C2)',ex:'Loob HTTPS-ühenduse tundmatule domeenile iga 5 min tagant.',def:'Väljuva liikluse kontroll, DNS-filter, anomaaliate tuvastus.'},
+    {n:'Tegevus eesmärgi nimel',ex:'Andmete väljavedu, lunavara käivitamine.',def:'Segmentimine, DLP, varukoopiad, intsidendile reageerimine.'}
+  ];
+  const info=el('div',null,'<span class="counter">Klõpsa etappidel õiges järjekorras.</span>');
+  const slots=el('div'); const bank=el('div','row'); const fb=el('div'); const reveal=el('div','reveal hidden');
+  m.append(info,slots,el('div','lbl','Vali siit järgmine etapp:'),bank,fb,reveal);
+  let placed=[];
+  const order=shuffle(steps.map((_,i)=>i));
+  function draw(){
+    slots.innerHTML='';
+    for(let i=0;i<steps.length;i++){
+      const s=el('div','chain-slot');
+      const fill=el('div','chain-fill'+(placed[i]!=null?' set':''));
+      if(placed[i]!=null){fill.textContent=steps[placed[i]].n;fill.classList.add('set');}
+      else fill.textContent='…';
+      s.append(el('div','chain-num',i+1),fill); slots.append(s);
+    }
+    bank.innerHTML='';
+    order.forEach(idx=>{
+      if(placed.includes(idx))return;
+      const b=el('button',null,steps[idx].n);
+      b.onclick=()=>{placed.push(idx);check();};
+      bank.append(b);
+    });
+  }
+  function check(){
+    draw();
+    if(placed.length===steps.length){
+      const correct=placed.every((v,i)=>v===i);
+      const rightCount=placed.filter((v,i)=>v===i).length;
+      fb.className='fb '+(correct?'ok':'bad');
+      fb.innerHTML=correct?'✓ Täpselt õige järjekord! Ründaja peab läbima kõik seitse; kaitsjale piisab ühe katkestamisest.':
+        `✗ Õigesti ${rightCount}/7. Õige järjekord ja näide on all. <button id="chain-retry">Proovi uuesti</button>`;
+      showReveal();
+      const r=$('#chain-retry'); if(r)r.onclick=()=>{placed=[];fb.innerHTML='';fb.className='';reveal.classList.add('hidden');draw();};
+    }
+  }
+  function showReveal(){
+    let rows=steps.map((s,i)=>`<tr><td>${i+1}. <b>${s.n}</b></td><td>${s.ex}</td><td>${s.def}</td></tr>`).join('');
+    reveal.innerHTML='<b>Näide: õngitsuskirjast lunavarani</b> — iga etapp ja meede, mis selle katkestaks:'+
+      `<table><tr><th>Etapp</th><th>Mida ründaja teeb</th><th>Kaitse / tuvastus</th></tr>${rows}</table>`;
+    reveal.classList.remove('hidden');
+  }
+  draw();
+})();
+
+/* ====== 6. KAITSE KIHTIDENA ====== */
+makeChooser($('#layer-app'),{
+  prompt:'Millisesse kaitsekihti see meede kuulub?',
+  options:[
+    {key:'ini',label:'Inimesed'},
+    {key:'id',label:'Identiteet'},
+    {key:'dev',label:'Seadmed'},
+    {key:'net',label:'Võrk'},
+    {key:'app',label:'Rakendused'},
+    {key:'data',label:'Andmed'},
+    {key:'mon',label:'Jälgimine'}
+  ],
+  items:[
+    {scenario:'Teadlikkuskoolitus ja õngitsuse harjutused.',answer:'ini',why:'Need tugevdavad inimesi — kõige sagedamini rünnatavat kihti.'},
+    {scenario:'MFA ja eraldi adminikontod, vähimad õigused.',answer:'id',why:'Identiteedikiht: kes pääseb ligi ja kui laiade õigustega.'},
+    {scenario:'Paikamine, EDR ja BitLocker tööjaamades.',answer:'dev',why:'Seadmete kiht — lõppseadme kaitse.'},
+    {scenario:'Segmentimine, tulemüür ja väljuva liikluse kontroll.',answer:'net',why:'Võrgukiht piirab liikumist ja andmete väljavedu.'},
+    {scenario:'Parameetritega päringud ja sõltuvuste uuendamine.',answer:'app',why:'Rakenduste kiht — turvaline kood (vrd SQL-süst, XSS).'},
+    {scenario:'Andmete klassifitseerimine ja võrgust eraldatud varukoopiad.',answer:'data',why:'Andmete kiht — viimane kaitse, mis päästab ka lunavara korral.'},
+    {scenario:'Tsentraalsed logid, hoiatused ja harjutatud intsidendiplaan.',answer:'mon',why:'Jälgimise ja reageerimise kiht — eeldus „rikkumine on juba toimunud“.'}
+  ]
+});
+</script>
+</body>
+</html>
