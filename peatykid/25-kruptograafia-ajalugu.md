@@ -72,6 +72,8 @@ kus P on avateksti tähe number, C šifriteksti tähe number ja k võti (nihe). 
 
 Caesari šifri võtmeruum on ainult 25 võtit (nihe 0 ei muuda midagi). Ründaja proovib kõik läbi ja näeb kohe, milline tulemus on loetav. **ROT13** on Caesari šiffer nihkega 13. Kuna 13 + 13 = 26, on krüpteerimine ja dekrüpteerimine sama tehe. ROT13 kasutatakse foorumites spoilerite peitmiseks, mitte turvalisuseks.
 
+> 🖱️ **Proovi ise:** [Caesari šiffer ja selle murdmine](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/25-sifrid.html#caesar). Krüpteeri, siis murra toore jõuga — kõik 25 võtit korraga.
+
 #### Asendusšifrid ja sagedusanalüüs
 
 Üldisemas **asendusšifris** võib iga täht asenduda suvalise teise tähega: A → Q, B → M, C → Z jne. Võti on kogu asendustabel. Võimalikke tabeleid on 26! ≈ 4 × 10²⁶ – rohkem kui 2⁸⁸. Toore jõuga neid läbi proovida ei saa.
@@ -85,6 +87,8 @@ Araabia teadlane **al-Kindi** kirjeldas 9. sajandil siiski meetodit, mis murrab 
 
 **Õppetund:** suur võtmeruum on vajalik, kuid mitte piisav. Kui šifritekst reedab avateksti struktuuri (sagedused, mustrid, korduvad osad), saab šifri murda ilma võtmeid läbi proovimata.
 
+> 🖱️ **Proovi ise:** [sagedusanalüüs](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/25-sifrid.html#sagedus). Vaata, kuidas šifreerimine nihutab sagedusmustri, aga ei peida seda.
+
 #### Vigenère’i šiffer
 
 **Vigenère’i šiffer** (16. saj) kasutab võtmesõna ja mitut Caesari nihet vaheldumisi. Võtmesõna kirjutatakse avateksti alla korduvalt ja iga täht nihutatakse võtmetähe võrra (A = 0, B = 1, …, K = 10, L = 11, O = 14).
@@ -97,6 +101,8 @@ Araabia teadlane **al-Kindi** kirjeldas 9. sajandil siiski meetodit, mis murrab 
 | Šifritekst | D | I | Z | P | L | V | C | X | W | W | Y | F | V |
 
 Vaata sõna *HOMMIKUL* kahte *M*-i: üks muutus *X*-iks ja teine *W*-ks, sest nende all olid erinevad võtmetähed. Teisalt muutusid *M* ja *I* mõlemad *W*-ks. Sama täht ei anna alati sama tulemust ja erinevad tähed võivad anda sama tulemuse, seega lihtne sagedusanalüüs enam ei tööta. Vigenère’i peeti kolmsada aastat murdmatuks (*le chiffre indéchiffrable*).
+
+> 🖱️ **Proovi ise:** [Vigenère’i šiffer](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/25-sifrid.html#vigenere). Vaheta võtmesõna ja vaata, kuidas sama täht saab eri tulemuse.
 
 Nõrkus on aga võtme kordumine. Kui võti on 4 tähte pikk, on šifritekst tegelikult neli vaheldumisi kirjutatud Caesari šifrit. **Kasiski meetod** (1863; Charles Babbage leidis sama juba varem) otsib šifritekstist korduvaid tähejadasid. Kui sama avateksti sõna satub sama võtmeosa alla, tekib sama šifritekst. Korduste vahekaugused on siis võtme pikkuse kordsed. Kui kaugused on näiteks 12, 20 ja 32, on nende suurim ühistegur 4 – tõenäoliselt võtme pikkus. Seejärel jagatakse šifritekst neljaks osaks (iga neljas täht) ja igaüks murtakse sagedusanalüüsiga nagu Caesar.
 
@@ -114,6 +120,8 @@ Arvutis tehakse ühekordset plokki **XOR**-tehtega (välistav või, tähis ⊕).
 | 1 | 1 | 0 |
 
 Näide: täht *T* on ASCII-s (*American Standard Code for Information Interchange*) `01010100`. Võtmebait on `01011010`. XOR annab `00001110`. Kui teeme sama võtmega uuesti XOR-i, saame tagasi `01010100`, ehk *T*. XOR-i omadus **(P ⊕ K) ⊕ K = P** tähendab, et krüpteerimine ja dekrüpteerimine on sama tehe. Sõna `TERE` (heksas `54 45 52 45`) XOR võti `5a 13 c4 7e` annab šifriteksti `0e 56 96 3b`.
+
+> 🖱️ **Proovi ise:** [XOR ja ühekordne plokk](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/25-sifrid.html#xor). Näe ise, miks võtme korduskasutus (C₁ ⊕ C₂ = P₁ ⊕ P₂) võtme „kaotab“.
 
 Miks siis kõiki sõnumeid nii ei krüpteerita?
 
@@ -137,6 +145,8 @@ Joonis: Enigma signaali tee. Vool läbib pistikupaneeli, kolm rootorit, pöördu
 - **Reflektor** saatis voolu rootorite kaudu tagasi. See tegi masina mugavaks (sama seadistus krüpteeris ja dekrüpteeris), kuid tekitas nõrkuse: **ükski täht ei krüpteerunud iseendaks**.
 
 Päevavõti määras rootorite valiku ja järjekorra (60 võimalust), algasendid (26³ = 17 576) ja pistikupaneeli ühendused (umbes 1,5 × 10¹⁴). Kokku on see umbes **1,59 × 10²⁰** seadistust – toore jõuga tolle aja tehnikaga võimatu.
+
+> 🖱️ **Proovi ise:** [Enigma simulaator](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/25-enigma.html). Sea rootorid, krüpteeri ja tõesta ise kolm omadust, mis Enigma murdmise võimalikuks tegid (sh et ükski täht ei krüpteeru iseendaks).
 
 Kuidas Enigma siiski murti?
 
@@ -209,6 +219,8 @@ echo 'a2Fzc2kxMjM=' | base64 -d     # kassi123
 ```
 
 Base64 tunneb sageli ära: ainult tähed, numbrid, `+` ja `/`, pikkus jagub neljaga ja lõpus võib olla `=` või `==`. Kodeerimiseks ei ole vaja võtit, seega saab igaüks, kes faili näeb, parooli kätte. Õige lahendus: parool hoitakse saladuste hoidlas (nt Azure Key Vault, Windowsi Credential Manager, keskkonnamuutuja piiratud õigustega), mitte koodis ega seadistusfailis.
+
+> 🖱️ **Proovi ise:** [Base64 ei ole krüpteerimine](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/25-sifrid.html#base64). Kodeeri „parool“ ja loe see kohe ilma võtmeta tagasi.
 
 ### Kokkuvõte
 
