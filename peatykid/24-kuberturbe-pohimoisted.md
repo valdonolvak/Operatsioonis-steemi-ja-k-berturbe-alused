@@ -280,6 +280,8 @@ Joonis: krüpteerimata ühenduses näeb ja muudab ründaja kõike. TLS-iga näeb
 Joonis: sisend `' OR '1'='1` muudab tingimuse alati tõeseks ja päring tagastab kõik kasutajad.
 
 > 🖱️ **Proovi ise:** [interaktiivne näide](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-sql-syst-ja-xss.html#sqli). Kirjuta sisend ja vaata, milline osa sellest muutub käsuks.
+>
+> 🎬 **Vaata animatsiooni:** [rünne samm-sammult](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-animatsioon.html#sql). Jälgi, kuidas sisend liigub brauserist serverisse ja andmebaasi, mida tagastatakse ja mis jääb serveri logisse.
 
 Vaatame samm-sammult. Programm koostab päringu nii:
 
@@ -333,6 +335,8 @@ Väärtust ei tõlgendata kunagi käsuna, olgu selles mis tahes märgid. Sisendi
 **XSS** (*cross-site scripting*) on sama viga veebilehel. SQL-süsti korral muutub sisend andmebaasi jaoks käsuks, XSS-i korral brauseri jaoks HTML-iks (*HyperText Markup Language*) ja JavaScriptiks. Skript ei käivitu ründaja, vaid **teise kasutaja** brauseris ja töötab lehe nimel: see näeb lehe sisu ja küpsiseid ning saab teha toiminguid kasutaja nimel.
 
 > 🖱️ **Proovi ise:** [interaktiivne näide](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-sql-syst-ja-xss.html#xss). Kirjuta kommentaar ja vaata, mida brauser sellest teeb.
+>
+> 🎬 **Vaata animatsiooni:** [rünne samm-sammult](https://valdonolvak.github.io/Operatsioonis-steemi-ja-k-berturbe-alused/interaktiivne/24-animatsioon.html#xss). Jälgi, kuidas kommentaar salvestatakse, käivitub ohvri brauseris ja saadab tema küpsise ründaja serverisse.
 
 Vaatame jälle samm-sammult. Kommentaaride leht näitab kommentaare nii:
 
