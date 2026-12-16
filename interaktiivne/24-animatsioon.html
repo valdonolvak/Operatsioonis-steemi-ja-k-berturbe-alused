@@ -144,8 +144,8 @@ sql:{
   name:'otsing.php?nimi=…',
   info:'<b>Mida ründaja andmetega edasi teeb?</b> Väljaloetud kasutajatabel on harva lõpp-eesmärk. Tüüpiline jätk: <b>murrab paroolihashid</b> (kui need on nõrgalt räsitud, nt MD5), <b>proovib samu paroole mujal</b> (volituste täitmine), kasutab <b>admin-kontot</b> edasi tungimiseks. SQL-süst võib lubada ka andmete <b>muutmist ja kustutamist</b> ning mõnel juhul isegi serveri failide lugemist või käskude täitmist. Seepärast on lisakaitse, et rakenduse andmebaasikontol oleks ainult hädavajalikud õigused.',
   examples:[
-    {title:'TalkTalk (2015, Suurbritannia)',what:'Automaatne skanner leidis vana veebilehe SQL-süsti nõrkuse ja luges andmebaasi välja.',result:'~157 000 kliendi andmed, sh ~15 600 pangakontot. Andmekaitseamet määras tollal rekordtrahvi £400 000; kogukahju kümneid miljoneid.',chain:'Skaneerimine → SQL-süst pärand-lehel → andmebaasi väljavõte → andmete avaldamine.'},
-    {title:'Heartland Payment Systems (2008, USA)',what:'SQL-süst veebivormil oli esmane sissepääs maksete töötlemise võrku.',result:'~130 miljonit kaardinumbrit — üks suurimaid maksekaardilekkeid. Ründaja Albert Gonzalez mõisteti 20 aastaks vangi.',chain:'SQL-süst → jalgealune serveris → liikumine võrgus → pealtkuulaja maksevõrgus → kaardiandmete väljavedu.'}
+    {title:'TalkTalk (2015, Suurbritannia)',what:'Automaatne skanner leidis vana veebilehe SQL-süsti nõrkuse ja luges andmebaasi välja.',result:'~157 000 kliendi andmed, sh ~15 600 pangakontot. Andmekaitseamet määras tollal rekordtrahvi £400 000; kogukahju kümneid miljoneid.',chain:'Skaneerimine → SQL-süst pärand-lehel → andmebaasi väljavõte → andmete avaldamine.',src:{url:'https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded',label:'ICO uurimise ülevaade'}},
+    {title:'Heartland Payment Systems (2008, USA)',what:'SQL-süst veebivormil oli esmane sissepääs maksete töötlemise võrku.',result:'~130 miljonit kaardinumbrit — üks suurimaid maksekaardilekkeid. Ründaja Albert Gonzalez mõisteti 20 aastaks vangi.',chain:'SQL-süst → jalgealune serveris → liikumine võrgus → pealtkuulaja maksevõrgus → kaardiandmete väljavedu.',src:{url:'https://www.justice.gov/opa/pr/alleged-international-hacker-indicted-massive-attack-us-retail-and-banking-networks',label:'USA justiitsministeeriumi pressiteade'}}
   ],
   logs:[{id:'srv',head:'Serveri logi (access.log)'}],
   nodes:[
@@ -220,8 +220,8 @@ xss:{
   name:'kommentaar lehel',
   info:'<b>Mis on seansiküpsis ja mida ründaja sellega teeb?</b><br>Kui sa logid sisse, annab server sulle <b>seansivõtme</b> (session ID / token) ja brauser hoiab seda küpsises. Edaspidi saadab brauser selle võtme <b>iga päringuga</b> kaasa — server tunneb sind selle järgi ära, et sa ei peaks igal klikil uuesti parooli sisestama. <b>Võti = sinu sisselogitud olek.</b> Kui ründaja võtme kätte saab, paneb ta selle oma brauserisse ja server peab teda sinuks — <b>sessiooni ülevõtt (session hijacking)</b>. Parool ja MFA ei aita, sest need kontrolliti juba sisselogimisel ja võti tõendab, et see on tehtud.<br><br><b>XSS ei piirdu küpsise vargusega.</b> Kuna skript töötab lehe sees, lehe nimel, saab ründaja ka: teha päringuid sinu nimel (muuta parooli, saata raha, postitada), lugeda lehel olevaid andmeid, salvestada klahvivajutusi (keylogger) või kuvada võlts-sisselogimisvormi. Seepärast ei piisa ainult <code>HttpOnly</code>-küpsisest — vaja on ka väljundi kodeerimist ja <code>Content-Security-Policy</code> päist.',
   examples:[
-    {title:'Samy uss (MySpace, 2005)',what:'Profiili salvestatud XSS: skript lisas end iga vaataja profiilile ja saatis autorile sõbrakutse.',result:'Üle 1 miljoni profiili ~20 tunniga — tol ajal kiireim levinud uss; MySpace tuli ajutiselt maha võtta. Autor Samy Kamkar sai tingimisi karistuse.',chain:'Salvestatud XSS profiilis → skript käivitub vaataja brauseris → kopeerib end vaataja profiilile → viiruslik levik.'},
-    {title:'British Airways (2018, Magecart)',what:'Lehele süstitud pahatahtlik JavaScript „nühkis“ maksevormi andmed ja saatis need ründaja serverisse — sama mehhanism mis XSS.',result:'~380 000 kliendi kaardiandmed. Andmekaitseamet määras trahvi £20 miljonit.',chain:'Pahatahtlik JS lehel → töötab ostja brauseris → loeb sisestatud kaardiandmed → saadab ründaja domeenile.'}
+    {title:'Samy uss (MySpace, 2005)',what:'Profiili salvestatud XSS: skript lisas end iga vaataja profiilile ja saatis autorile sõbrakutse.',result:'Üle 1 miljoni profiili ~20 tunniga — tol ajal kiireim levinud uss; MySpace tuli ajutiselt maha võtta. Autor Samy Kamkar sai tingimisi karistuse.',chain:'Salvestatud XSS profiilis → skript käivitub vaataja brauseris → kopeerib end vaataja profiilile → viiruslik levik.',src:{url:'https://en.wikipedia.org/wiki/Samy_(computer_worm)',label:'Wikipedia: Samy (computer worm)'}},
+    {title:'British Airways (2018, Magecart)',what:'Lehele süstitud pahatahtlik JavaScript „nühkis“ maksevormi andmed ja saatis need ründaja serverisse — sama mehhanism mis XSS.',result:'ICO hinnangul kuni ~429 000 inimese andmed (sh maksekaardiandmed). Andmekaitseamet määras trahvi £20 miljonit.',chain:'Pahatahtlik JS lehel → töötab ostja brauseris → loeb sisestatud kaardiandmed → saadab ründaja domeenile.',src:{url:'https://ico.org.uk/media2/migrated/2618421/ba-penalty-20201016.pdf',label:'ICO trahviteade (PDF)'}}
   ],
   logs:[{id:'alog',head:'Ründaja serveri logi (ryndaja.ee)'}],
   nodes:[
@@ -319,7 +319,8 @@ function renderExamples(){
     d.innerHTML=`<h3>${e.title}</h3>`+
       `<div class="ex-row"><span class="ex-k">Mis juhtus:</span> ${e.what}</div>`+
       `<div class="ex-row"><span class="ex-k">Tulemus:</span> ${e.result}</div>`+
-      `<div class="chain"><span class="ex-k">Ründeahel:</span> ${e.chain}</div>`;
+      `<div class="chain"><span class="ex-k">Ründeahel:</span> ${e.chain}</div>`+
+      (e.src?`<div class="ex-row" style="margin-top:.4rem"><span class="ex-k">Allikas:</span> <a href="${e.src.url}" target="_blank" rel="noopener">${e.src.label}</a></div>`:'');
     host.append(d);
   });
 }
