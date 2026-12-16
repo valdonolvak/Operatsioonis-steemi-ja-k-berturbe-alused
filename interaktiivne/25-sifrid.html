@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajaloolised šifrid – proovi ise</title>
+<style>
+:root{--bg:#fff;--card:#f6f5f1;--text:#1f1f1d;--muted:#6b6a65;--border:#d6d4cc;--accent-bg:#e6f1fb;--accent:#0c447c;
+--data-bg:#e1f5ee;--data:#085041;--code-bg:#fcebeb;--code:#791f1f;--ok-bg:#e7f1d9;--ok:#3b6d11;--bad-bg:#fcebeb;--bad:#a32d2d;--warn-bg:#fbf0d8;--warn:#8a5a00;
+--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--card:#262624;--text:#ecebe6;--muted:#a3a29c;--border:#44443f;
+--accent-bg:#0c447c;--accent:#b5d4f4;--data-bg:#085041;--data:#9fe1cb;--code-bg:#791f1f;--code:#f7c1c1;--ok-bg:#2b3d16;--ok:#a7d173;--bad-bg:#50201f;--bad:#f09595;--warn-bg:#4a3a12;--warn:#e8c879}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.6}
+h1{font-size:24px;font-weight:600}
+h2{font-size:19px;font-weight:600;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+nav{font-size:14px;line-height:2}nav a{color:var(--accent);margin-right:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+p{margin:.6rem 0}.intro p{font-size:15px}.lead{color:var(--muted)}
+.lbl{font-size:13px;color:var(--muted);margin:0 0 5px}
+input[type=text],textarea{width:100%;padding:8px 10px;font-family:var(--mono);font-size:14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+textarea{min-height:70px;line-height:1.5;resize:vertical}
+input[type=range]{width:100%}
+button{font-size:13.5px;padding:6px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit}
+button:hover{background:var(--card)}
+button.sel{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:.5rem 0}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.15rem;margin:.6rem 0}
+.out{font-family:var(--mono);font-size:15px;word-break:break-word;white-space:pre-wrap;line-height:1.7}
+.big{font-size:19px;font-weight:600}
+.expl{border-left:3px solid var(--accent);padding:.5rem .9rem;margin:.8rem 0 0;background:var(--card);font-size:14.5px}
+.why b{font-weight:600}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+table.align{border-collapse:collapse;font-family:var(--mono);font-size:13px;margin:.5rem 0;display:block;overflow-x:auto}
+table.align td{border:1px solid var(--border);padding:3px 7px;text-align:center;min-width:22px}
+table.align tr:first-child td{color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:110px;margin:.5rem 0;border-bottom:1px solid var(--border)}
+.bar{flex:1;background:var(--accent);border-radius:3px 3px 0 0;position:relative;min-height:1px;transition:height .2s}
+.bar span{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+.bar.hi{background:var(--bad)}
+.brute{font-family:var(--mono);font-size:12.5px;line-height:1.7;max-height:260px;overflow:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.5rem .7rem;margin-top:.5rem}
+.brute .readable{background:var(--ok-bg);color:var(--ok);font-weight:600;border-radius:3px;padding:0 3px}
+code{font-family:var(--mono);font-size:.9em;background:var(--card);padding:0 4px;border-radius:4px}
+.hex .k{color:var(--bad)}.hex .d{color:var(--data)}
+footer{margin-top:3rem;padding-top:1.3rem;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<h1>Ajaloolised šifrid – proovi ise</h1>
+<nav>
+  <a href="https://github.com/valdonolvak/Operatsioonis-steemi-ja-k-berturbe-alused/blob/main/peatykid/25-kruptograafia-ajalugu.md">← Peatükk 25</a>
+  <a href="#caesar">Caesar</a><a href="#vigenere">Vigenère</a><a href="#sagedus">Sagedusanalüüs</a><a href="#xor">XOR / ühekordne plokk</a><a href="#base64">Base64</a>
+</nav>
+<div class="intro">
+<p class="lead">Proovi peatüki 25 šifreid <b>ise läbi</b> — krüpteeri, dekrüpteeri ja <b>murra</b> neid otse brauseris. Iga tööriista juures on selgitus, <b>miks</b> šiffer töötab või miks ta murtakse. Šifrid töötavad ladina tähtedel A–Z; muud märgid (tühik, õäöü, numbrid) jäävad muutmata.</p>
+</div>
+
+<!-- ============ CAESAR ============ -->
+<h2 id="caesar">1. Caesari šiffer</h2>
+<div class="intro"><p>Iga täht nihutatakse tähestikus <b>k</b> kohta: <code>C = (P + k) mod 26</code>. Võtmeruum on ainult <b>25 võtit</b>, seega ründaja proovib kõik läbi. Keera nihet ja vaata tulemust; siis vajuta „Murra toore jõuga“.</p></div>
+<div class="panel">
+  <p class="lbl">Avatekst</p>
+  <input type="text" id="c-in" value="TULE HOMMIKUL">
+  <div class="row" id="c-presets"></div>
+  <div class="row" style="align-items:center">
+    <span class="lbl" style="margin:0">Nihe k = <b id="c-kv">3</b></span>
+  </div>
+  <input type="range" id="c-k" min="1" max="25" value="3">
+  <p class="lbl" style="margin-top:.7rem">Šifritekst</p>
+  <div class="out big" id="c-out"></div>
+  <div class="row"><button id="c-brute-btn">🔓 Murra toore jõuga (proovi kõik 25 võtit)</button></div>
+  <div class="brute" id="c-brute" style="display:none"></div>
+  <div class="expl why"><b>Miks murtav:</b> 25 võtit on nii vähe, et kõik saab sekundiga läbi proovida. Loetav rida reedab õige võtme. Suurem võtmeruum on vajalik, aga vt sagedusanalüüsi — ka sellest üksi ei piisa.</div>
+</div>
+
+<!-- ============ VIGENÈRE ============ -->
+<h2 id="vigenere">2. Vigenère’i šiffer</h2>
+<div class="intro"><p>Võtmesõna kirjutatakse avateksti alla korduvalt ja iga täht nihutatakse <b>võtmetähe võrra</b>. Nii saab sama täht eri kohtades eri tulemuse — lihtne sagedusanalüüs enam ei tööta. <b>Nõrkus:</b> võti kordub (Kasiski meetod).</p></div>
+<div class="panel">
+  <div class="grid2">
+    <div><p class="lbl">Avatekst</p><input type="text" id="v-in" value="TULEBHOMMIKUL"></div>
+    <div><p class="lbl">Võtmesõna</p><input type="text" id="v-key" value="KOOL"></div>
+  </div>
+  <div id="v-align"></div>
+  <p class="lbl" style="margin-top:.6rem">Šifritekst</p>
+  <div class="out big" id="v-out"></div>
+  <div class="expl why" id="v-why"></div>
+</div>
+
+<!-- ============ SAGEDUSANALÜÜS ============ -->
+<h2 id="sagedus">3. Sagedusanalüüs</h2>
+<div class="intro"><p>Asendusšiffer muudab tähtede <b>kuju</b>, aga mitte <b>sagedust</b>. Kirjuta tekst ja vaata tähtede sagedust. Caesari-nihe (all) lihtsalt libistab sama mustri paremale — kõige kõrgem tulp jääb kõige kõrgemaks. Nii oletab murdja, et sagedaseim šifritäht vastab keele sagedaseimale (eesti keeles <b>a, e, i, s, t, l, u</b>).</p></div>
+<div class="panel">
+  <p class="lbl">Tekst</p>
+  <textarea id="f-in">Krüptograafia on teadus andmete peitmisest. Caesari šiffer asendab iga tähe teisega, aga tähtede sagedus jääb samaks, seega saab selle sagedusanalüüsiga murda.</textarea>
+  <p class="lbl" style="margin-top:.6rem">Avateksti tähesagedus</p>
+  <div class="bars" id="f-bars1"></div>
+  <div class="row" style="align-items:center;margin-top:1.2rem">
+    <span class="lbl" style="margin:0">Krüpteeri Caesariga, nihe = <b id="f-kv">5</b></span>
+  </div>
+  <input type="range" id="f-k" min="1" max="25" value="5">
+  <p class="lbl" style="margin-top:.4rem">Šifriteksti tähesagedus (sama kuju, nihutatud)</p>
+  <div class="bars" id="f-bars2"></div>
+  <div class="expl why" style="margin-top:1.4rem"><b>Õppetund:</b> suur võtmeruum on vajalik, aga mitte piisav. Kui šifritekst reedab avateksti struktuuri (sagedused, mustrid), saab šifri murda ilma võtmeid läbi proovimata. Vigenère just seepärast segab sageduse ära.</div>
+</div>
+
+<!-- ============ XOR / OTP ============ -->
+<h2 id="xor">4. XOR ja ühekordne plokk (one-time pad)</h2>
+<div class="intro"><p>Arvutis krüpteeritakse ühekordse plokiga <b>XOR-tehtega</b>: <code>(P ⊕ K) ⊕ K = P</code>, seega krüpteerimine ja dekrüpteerimine on sama tehe. Juhusliku, sõnumiga sama pika ja <b>ühekordse</b> võtmega on see täiuslikult turvaline. Aga võtit <b>ei tohi kunagi</b> uuesti kasutada — proovi, miks.</p></div>
+<div class="panel">
+  <div class="grid2">
+    <div><p class="lbl">Sõnum 1</p><input type="text" id="x-p1" value="RÜNNAK KELL 6"></div>
+    <div><p class="lbl">Võti (sama mõlemale!)</p><input type="text" id="x-key" value="SALAJANE VÕTI1"></div>
+  </div>
+  <p class="lbl" style="margin-top:.5rem">Šifritekst 1 (hex)</p><div class="out hex" id="x-c1"></div>
+  <p class="lbl" style="margin-top:.3rem">Dekrüpteeritud sama võtmega</p><div class="out" id="x-d1"></div>
+  <div class="grid2" style="margin-top:1rem">
+    <div><p class="lbl">Sõnum 2 (sama võtmega — VIGA)</p><input type="text" id="x-p2" value="TAGANE KELL 9"></div>
+  </div>
+  <p class="lbl" style="margin-top:.5rem">Šifritekst 2 (hex)</p><div class="out hex" id="x-c2"></div>
+  <div class="panel" style="background:var(--bad-bg);border-color:var(--bad);margin-top:.8rem">
+    <p class="lbl" style="color:var(--bad)">Võtme korduskasutuse oht — võti kaob arvutusest:</p>
+    <div class="out" id="x-leak" style="font-size:13.5px"></div>
+  </div>
+  <div class="expl why"><b>Miks ohtlik:</b> kui kaks sõnumit on sama võtmega krüpteeritud, siis <code>C1 ⊕ C2 = P1 ⊕ P2</code> — võti taandub välja. Kahe avateksti XOR-ist saab need sageli taastada (nii murti osa Nõukogude sõnumeid projektis <b>Venona</b>). Seepärast peab ühekordse ploki võti olema juhuslik ja ainult üks kord kasutatav.</div>
+</div>
+
+<!-- ============ BASE64 ============ -->
+<h2 id="base64">5. Base64 ei ole krüpteerimine</h2>
+<div class="intro"><p>Base64 muudab ainult andmete <b>esitusviisi</b> — <b>võtit pole</b>, seega igaüks saab selle tagasi muuta. Seadistusfaili „krüpteeritud“ parool on tihti lihtsalt Base64. Kirjuta tekst ja vaata, kui lihtne on see tagasi lugeda.</p></div>
+<div class="panel">
+  <p class="lbl">Tekst / „parool“</p>
+  <input type="text" id="b-in" value="kassi123">
+  <div class="row" id="b-presets"></div>
+  <p class="lbl" style="margin-top:.5rem">Base64 (nagu seadistusfailis <code>db_password=…</code>)</p>
+  <div class="out" id="b-enc"></div>
+  <p class="lbl" style="margin-top:.3rem">Tagasi dekodeeritud (võtit polnud vaja)</p>
+  <div class="out" id="b-dec"></div>
+  <div class="expl why"><b>Tunne ära:</b> ainult tähed, numbrid, <code>+ /</code>, pikkus jagub neljaga, lõpus võib olla <code>=</code> või <code>==</code>. Base64 ≠ krüpteerimine. Paroolid hoia saladuste hoidlas (Key Vault, Credential Manager, piiratud õigustega keskkonnamuutuja), mitte koodis.</div>
+</div>
+
+<footer>
+Õppematerjal peatükile 25 „Krüptograafia ajalugu ja põhimõisted“. Need šifrid on ajaloolised ja <b>ei ole turvalised</b> — päris kaitseks kasuta testitud teeke (AES, ChaCha20; ptk 26). Tagasi: <a href="https://github.com/valdonolvak/Operatsioonis-steemi-ja-k-berturbe-alused/blob/main/peatykid/25-kruptograafia-ajalugu.md">peatükk 25</a>.
+</footer>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const A=65;
+const isAZ=ch=>ch>='A'&&ch<='Z';
+function caesar(txt,k){return txt.toUpperCase().split('').map(ch=>isAZ(ch)?String.fromCharCode((ch.charCodeAt(0)-A+k)%26+A):ch).join('');}
+// Eesti keele ligikaudne tähesagedus (%): murdja hindab, kui eestipärane tekst on
+const ET={A:11.6,B:.8,C:.1,D:3.6,E:10.6,F:.2,G:1.2,H:1.9,I:9.4,J:1.9,K:4.7,L:5.9,M:3.6,N:5,O:4.4,P:1.6,Q:.01,R:3.2,S:8.1,T:7.2,U:5.4,V:2.4,W:.05,X:.05,Y:.05,Z:.1};
+function etScore(s){let sc=0;for(const ch of s){if(isAZ(ch))sc+=Math.log(ET[ch]);}return sc;}
+
+/* ---- 1. CAESAR ---- */
+(function(){
+  const inp=$('#c-in'),k=$('#c-k'),out=$('#c-out'),kv=$('#c-kv');
+  const presets=['TULE HOMMIKUL','KOOL','TERE MAAILM','RÜNDAJA'];
+  const pr=$('#c-presets');
+  presets.forEach(p=>{const b=el('button',null,p);b.onclick=()=>{inp.value=p;upd();};pr.append(b);});
+  function upd(){kv.textContent=k.value;out.textContent=caesar(inp.value,+k.value);}
+  inp.oninput=upd;k.oninput=()=>{upd();if($('#c-brute').style.display!=='none')brute();};
+  const bruteBox=$('#c-brute');
+  function brute(){
+    const ct=out.textContent;bruteBox.innerHTML='';
+    const cands=[];
+    for(let g=1;g<=25;g++){const dec=caesar(ct,(26-g)%26);cands.push({g,dec,s:etScore(dec)});}
+    const best=cands.reduce((a,b)=>b.s>a.s?b:a);
+    cands.forEach(c=>{
+      const line=el('div',null,`k=${String(c.g).padStart(2,' ')}: `+(c===best?`<span class="readable">${c.dec}</span> ← tõenäoliselt õige`:c.dec));
+      bruteBox.append(line);
+    });
+    bruteBox.style.display='';
+  }
+  $('#c-brute-btn').onclick=()=>{ if(bruteBox.style.display==='none')brute(); else bruteBox.style.display='none'; };
+  upd();
+})();
+
+/* ---- 2. VIGENÈRE ---- */
+(function(){
+  const inp=$('#v-in'),key=$('#v-key'),out=$('#v-out'),align=$('#v-align'),why=$('#v-why');
+  function enc(txt,kw){
+    kw=kw.toUpperCase().replace(/[^A-Z]/g,'')||'A';let i=0,res='';
+    for(const ch0 of txt.toUpperCase()){
+      if(isAZ(ch0)){const sh=kw.charCodeAt(i%kw.length)-A;res+=String.fromCharCode((ch0.charCodeAt(0)-A+sh)%26+A);i++;}
+      else res+=ch0;
+    }
+    return res;
+  }
+  function upd(){
+    const t=inp.value.toUpperCase(),kw=(key.value.toUpperCase().replace(/[^A-Z]/g,'')||'A');
+    const ct=enc(t,kw);out.textContent=ct;
+    // joonda ainult esimesed ~16 A-Z tähte
+    const rowsP=[],rowsK=[],rowsC=[];let i=0,shown=0;
+    for(const ch of t){
+      if(shown>=16)break;
+      if(isAZ(ch)){const kc=kw[i%kw.length];rowsP.push(ch);rowsK.push(kc);rowsC.push(enc(ch,kc));i++;shown++;}
+    }
+    let tbl='<table class="align"><tr><td>avatekst</td>'+rowsP.map(x=>`<td>${x}</td>`).join('')+'</tr>'+
+      '<tr><td>võti</td>'+rowsK.map(x=>`<td>${x}</td>`).join('')+'</tr>'+
+      '<tr><td>šifritekst</td>'+rowsC.map(x=>`<td><b>${x}</b></td>`).join('')+'</tr></table>';
+    align.innerHTML=tbl;
+    why.innerHTML=`<b>Vaata:</b> võti <code>${kw}</code> kordub iga ${kw.length} tähe järel. Kui sama avateksti osa satub sama võtmeosa alla, tekib sama šifritekst — just seda korduvust otsib <b>Kasiski meetod</b>, et leida võtme pikkus, ja murrab siis iga osa Caesarina. Mida pikem ja juhuslikum võti, seda raskem.`;
+  }
+  inp.oninput=upd;key.oninput=upd;upd();
+})();
+
+/* ---- 3. SAGEDUSANALÜÜS ---- */
+(function(){
+  const inp=$('#f-in'),k=$('#f-k'),kv=$('#f-kv'),b1=$('#f-bars1'),b2=$('#f-bars2');
+  function freq(txt){
+    const c=new Array(26).fill(0);let tot=0;
+    for(const ch of txt.toUpperCase()){if(isAZ(ch)){c[ch.charCodeAt(0)-A]++;tot++;}}
+    return c.map(x=>tot?x/tot:0);
+  }
+  function draw(host,f){
+    host.innerHTML='';const mx=Math.max(...f,0.001);
+    for(let i=0;i<26;i++){
+      const bar=el('div','bar'+(f[i]>=mx-1e-9&&mx>0?' hi':''));
+      bar.style.height=(f[i]/mx*100)+'%';
+      bar.append(el('span',null,String.fromCharCode(A+i)));
+      host.append(bar);
+    }
+  }
+  function upd(){
+    kv.textContent=k.value;
+    const f=freq(inp.value);draw(b1,f);
+    // Caesar-nihutatud sagedus = sama massiiv roteeritud
+    const sh=+k.value,f2=new Array(26);for(let i=0;i<26;i++)f2[(i+sh)%26]=f[i];
+    draw(b2,f2);
+  }
+  inp.oninput=upd;k.oninput=upd;upd();
+})();
+
+/* ---- 4. XOR / OTP ---- */
+(function(){
+  const enc=new TextEncoder(),dec=new TextDecoder();
+  const p1=$('#x-p1'),p2=$('#x-p2'),key=$('#x-key');
+  function bytes(s){return enc.encode(s);}
+  function x(a,b){const n=Math.min(a.length,b.length),o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=a[i]^b[i];return o;}
+  function hex(u){return [...u].map(x=>x.toString(16).padStart(2,'0')).join(' ');}
+  function upd(){
+    const P1=bytes(p1.value),P2=bytes(p2.value),K=bytes(key.value);
+    const c1=x(P1,K),c2=x(P2,K);
+    $('#x-c1').textContent=hex(c1);
+    $('#x-d1').textContent=dec.decode(x(c1,K));
+    $('#x-c2').textContent=hex(c2);
+    const c1c2=hex(x(c1,c2)),p1p2=hex(x(P1,P2));
+    $('#x-leak').innerHTML=
+      `<div>C1 ⊕ C2 = <span class="hex"><span class="k">${c1c2}</span></span></div>`+
+      `<div>P1 ⊕ P2 = <span class="hex"><span class="d">${p1p2}</span></span></div>`+
+      `<div style="margin-top:.3rem">→ need on <b>võrdsed</b>: võti taandus välja. Kui ründaja oletab ühe sõnumi (nt „RÜNNAK…“), saab ta teise kätte.</div>`;
+  }
+  [p1,p2,key].forEach(e=>e.oninput=upd);upd();
+})();
+
+/* ---- 5. BASE64 ---- */
+(function(){
+  const inp=$('#b-in');
+  const b64=s=>{try{return btoa(unescape(encodeURIComponent(s)));}catch(e){return '(viga)';}};
+  const unb64=s=>{try{return decodeURIComponent(escape(atob(s)));}catch(e){return '(ei ole kehtiv Base64)';}};
+  const pr=$('#b-presets');
+  ['kassi123','SuperSalajane2019!','parool'].forEach(p=>{const b=el('button',null,p);b.onclick=()=>{inp.value=p;upd();};pr.append(b);});
+  function upd(){const e=b64(inp.value);$('#b-enc').textContent='db_password='+e;$('#b-dec').textContent=unb64(e);}
+  inp.oninput=upd;upd();
+})();
+</script>
+</body>
+</html>
