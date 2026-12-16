@@ -64,7 +64,7 @@ Lisaks kolmikule räägitakse sageli ka järgmistest omadustest:
 - **mittesalgamine** (non-repudiation) – allkirjastaja ei saa hiljem eitada, et ta allkirjastas (ptk 29);
 - **vastutus ja jälgitavus** (accountability) – iga tegevuse saab siduda konkreetse isikuga.
 
-### 24.3 Vara, oht, nõrkus, ekspluit ja risk
+### 24.3 Vara, oht, nõrkus, eksploit ja risk
 
 Neid mõisteid aetakse sageli segi. Vaatame neid ühe näite abil: **kooli õppeinfosüsteem, mis on avatud internetti**.
 
@@ -73,7 +73,7 @@ Neid mõisteid aetakse sageli segi. Vaatame neid ühe näite abil: **kooli õppe
 | Vara (asset) | miski, millel on organisatsioonile väärtus | õppijate hinded ja isikuandmed, süsteemi kättesaadavus |
 | Oht (threat) | võimalik kahjulik sündmus või selle põhjustaja | lunavararühm, hindeid muuta sooviv õpilane |
 | Nõrkus (vulnerability) | viga või puudus, mida saab ära kasutada | veebirakenduse vana versioon, õpetaja nõrk parool, MFA puudumine |
-| Ekspluit (exploit) | kood või võte, mis nõrkust kasutab | avalik skript, mis kasutab vana versiooni viga |
+| Eksploit (exploit) | kood või võte, mis nõrkust kasutab | avalik skript, mis kasutab vana versiooni viga |
 | Mõju (impact) | kahju, kui oht realiseerub | hinded lekivad või neid muudetakse, kool peab teavitama Andmekaitse Inspektsiooni |
 | Tõenäosus (likelihood) | kui tõenäoline on, et see juhtub | kõrge, kui ekspluit on avalik ja süsteem internetis |
 | Risk | tõenäosus × mõju | „kõrge risk: avalik ekspluit ja tundlikud andmed“ |
